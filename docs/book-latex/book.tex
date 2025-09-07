@@ -1,0 +1,6337 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The Little Book of Matrix Calculus},
+  pdfauthor={Duc-Tam Nguyen},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{The Little Book of Matrix Calculus}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Version 0.1.0}
+\author{Duc-Tam Nguyen}
+\date{2025-09-07}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter{Part 1. Foundations}\label{part-1.-foundations}
+
+\section{Chapter 1. Why Matrix Calculus Matters in Machine
+Learning}\label{chapter-1.-why-matrix-calculus-matters-in-machine-learning}
+
+\subsection{1.1 Motivation from Optimization and
+Backpropagation}\label{motivation-from-optimization-and-backpropagation}
+
+Matrix calculus is the language of modern machine learning. At the heart
+of training any model---linear regression, logistic regression, or deep
+neural networks---lies a single repeated operation: optimize parameters
+by following the gradient of a loss function. To compute these gradients
+efficiently and correctly, we rely on matrix calculus.
+
+\subsubsection{Gradients in
+Optimization}\label{gradients-in-optimization}
+
+In machine learning, we usually define a loss function \(L(\theta)\)
+that measures how well parameters \(\theta\) fit the data. For example:
+
+\begin{itemize}
+\tightlist
+\item
+  In linear regression, \(\theta\) represents weights \(w\) and bias
+  \(b\), and \(L\) is the mean squared error.
+\item
+  In logistic regression, \(\theta\) includes weights that determine
+  probabilities, and \(L\) is cross-entropy loss.
+\item
+  In deep learning, \(\theta\) contains millions of parameters across
+  many layers, and \(L\) is often some combination of task-specific loss
+  and regularization.
+\end{itemize}
+
+To minimize \(L\), we update parameters using gradient descent:
+
+\[
+\theta \leftarrow \theta - \eta \nabla_\theta L(\theta),
+\]
+
+where \(\eta\) is the learning rate and \(\nabla_\theta L(\theta)\) is
+the gradient. Computing \(\nabla_\theta L(\theta)\) correctly is the job
+of matrix calculus.
+
+\subsubsection{Why Not Just Scalar
+Calculus?}\label{why-not-just-scalar-calculus}
+
+Scalar calculus gives us rules like:
+
+\[
+\frac{d}{dx}(x^2) = 2x.
+\]
+
+But in machine learning, we often deal with vectors (many parameters at
+once) and matrices (weights of linear transformations). For example:
+
+\begin{itemize}
+\item
+  Neural network layer:
+
+  \[
+  y = Wx + b,
+  \]
+
+  where \(W\) is a weight matrix, \(x\) is an input vector, and \(b\) is
+  a bias vector.
+\item
+  Loss function on a dataset:
+
+  \[
+  L(W, b) = \frac{1}{n} \sum_{i=1}^n \| Wx_i + b - y_i \|^2.
+  \]
+\end{itemize}
+
+To differentiate \(L\) with respect to \(W\) and \(b\), scalar calculus
+is insufficient---we need matrix calculus.
+
+\subsubsection{Backpropagation as Matrix Calculus in
+Action}\label{backpropagation-as-matrix-calculus-in-action}
+
+Backpropagation, the algorithm that powers deep learning, is essentially
+repeated application of:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The chain rule (extended to matrices).
+\item
+  Matrix derivative identities (gradients of quadratic forms, norms,
+  softmax, etc.).
+\end{enumerate}
+
+For example, consider one hidden layer:
+
+\[
+h = \sigma(Wx + b),
+\]
+
+with sigmoid activation \(\sigma\). The gradient \(\nabla_W L\) involves
+both the derivative of the loss with respect to \(h\) and the derivative
+of \(\sigma\). This nesting of derivatives is why matrix calculus is
+indispensable: it keeps track of shapes, dependencies, and compositions
+systematically.
+
+\subsubsection{Key Takeaways}\label{key-takeaways}
+
+\begin{itemize}
+\tightlist
+\item
+  Machine learning training = optimization via gradients.
+\item
+  Gradients require derivatives with respect to vectors and matrices,
+  not just scalars.
+\item
+  Matrix calculus generalizes familiar scalar calculus rules.
+\item
+  Backpropagation is a structured application of these rules.
+\end{itemize}
+
+\subsubsection{Example}\label{example}
+
+Linear regression with squared error:
+
+Given data points \((x_i, y_i)\), prediction is
+
+\[
+\hat{y}_i = w^\top x_i + b.
+\]
+
+Loss function:
+
+\[
+L(w, b) = \frac{1}{n}\sum_{i=1}^n (w^\top x_i + b - y_i)^2.
+\]
+
+Gradient with respect to \(w\):
+
+\[
+\nabla_w L = \frac{2}{n} \sum_{i=1}^n (w^\top x_i + b - y_i) x_i.
+\]
+
+This formula comes directly from matrix calculus. Without it, we would
+have to expand each term manually, which becomes infeasible for large
+models.
+
+\subsubsection{Exercises}\label{exercises}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Warm-up: For scalar \(x\), compute \(\frac{d}{dx}(3x^2 + 5x)\).
+\item
+  Vector gradient: Let \(f(w) = \|w\|^2 = w^\top w\). Compute
+  \(\nabla_w f(w)\).
+\item
+  Matrix gradient (linear form): Let \(f(W) = w^\top Wx\) where \(w, x\)
+  are fixed vectors. Find \(\nabla_W f(W)\).
+\item
+  Chain rule: Suppose \(f(u) = \sigma(u)\) where
+  \(\sigma(u) = 1/(1+e^{-u})\). If \(u = w^\top x\), compute
+  \(\nabla_w f(u)\).
+\item
+  Applied: Show that for mean squared error in linear regression, the
+  gradient with respect to \(b\) is
+  \(\nabla_b L = \frac{2}{n} \sum_{i=1}^n (w^\top x_i + b - y_i)\).
+\end{enumerate}
+
+Here's the draft for Section 1.2 of \emph{The Little Book of Matrix
+Calculus for Machine Learning}, continuing from 1.1. I've kept the same
+structured style: explanation → examples → exercises.
+
+\subsection{1.2 Scalars, Vectors, Matrices, and Tensors in
+ML}\label{scalars-vectors-matrices-and-tensors-in-ml}
+
+To use matrix calculus effectively, we must be precise about the objects
+we differentiate. Machine learning models work with scalars, vectors,
+matrices, and, increasingly, higher-order tensors. Each has its own
+notational conventions and derivative rules.
+
+\subsubsection{Scalars}\label{scalars}
+
+A scalar is a single number. We usually denote scalars with lowercase
+letters:
+
+\[
+x \in \mathbb{R}.
+\]
+
+Examples in ML:
+
+\begin{itemize}
+\tightlist
+\item
+  A learning rate \(\eta\).
+\item
+  A single parameter value in a model.
+\item
+  A loss function value \(L\).
+\end{itemize}
+
+Derivative: For \(f(x) = x^2\),
+
+\[
+\frac{df}{dx} = 2x.
+\]
+
+\subsubsection{Vectors}\label{vectors}
+
+A vector is an ordered list of scalars. We write vectors as bold
+lowercase letters:
+
+\[
+\mathbf{w} = \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_d \end{bmatrix} \in \mathbb{R}^d.
+\]
+
+Examples in ML:
+
+\begin{itemize}
+\tightlist
+\item
+  Weight vector \(\mathbf{w}\) in linear regression.
+\item
+  Input feature vector \(\mathbf{x}\).
+\end{itemize}
+
+Derivative: For \(f(\mathbf{w}) = \mathbf{w}^\top \mathbf{w}\),
+
+\[
+\nabla_{\mathbf{w}} f = 2\mathbf{w}.
+\]
+
+\subsubsection{Matrices}\label{matrices}
+
+A matrix is a rectangular array of numbers. We use uppercase letters:
+
+\[
+W = \begin{bmatrix}
+w_{11} & w_{12} & \cdots & w_{1d} \\
+w_{21} & w_{22} & \cdots & w_{2d} \\
+\vdots & \vdots & \ddots & \vdots \\
+w_{m1} & w_{m2} & \cdots & w_{md}
+\end{bmatrix} \in \mathbb{R}^{m \times d}.
+\]
+
+Examples in ML:
+
+\begin{itemize}
+\tightlist
+\item
+  Weight matrix in a fully connected layer.
+\item
+  Design matrix of training data (rows = samples, columns = features).
+\end{itemize}
+
+Derivative: For \(f(W) = \mathrm{tr}(W^\top W)\),
+
+\[
+\nabla_W f = 2W.
+\]
+
+\subsubsection{Tensors}\label{tensors}
+
+A tensor generalizes scalars (0th-order), vectors (1st-order), and
+matrices (2nd-order) to higher dimensions.
+
+\begin{itemize}
+\tightlist
+\item
+  Order 0: scalar
+\item
+  Order 1: vector
+\item
+  Order 2: matrix
+\item
+  Order 3+: tensor
+\end{itemize}
+
+Examples in ML:
+
+\begin{itemize}
+\tightlist
+\item
+  3D tensors for color images: height \(\times\) width \(\times\)
+  channels.
+\item
+  4D tensors in convolutional layers: batch \(\times\) height \(\times\)
+  width \(\times\) channels.
+\end{itemize}
+
+Although much of matrix calculus focuses on vectors and matrices, the
+same rules extend naturally to tensors.
+
+\subsubsection{Shapes and Dimensions}\label{shapes-and-dimensions}
+
+In ML, keeping track of shapes is crucial. Derivatives always have the
+same shape as the variable they are taken with respect to:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(x \in \mathbb{R}\), then \(\frac{df}{dx} \in \mathbb{R}\).
+\item
+  If \(\mathbf{w} \in \mathbb{R}^d\), then
+  \(\nabla_{\mathbf{w}} f \in \mathbb{R}^d\).
+\item
+  If \(W \in \mathbb{R}^{m \times d}\), then
+  \(\nabla_W f \in \mathbb{R}^{m \times d}\).
+\end{itemize}
+
+This rule avoids confusion and ensures results align with model
+parameters.
+
+\subsubsection{Example}\label{example-1}
+
+Suppose we have a simple neural network layer:
+
+\[
+\mathbf{y} = W\mathbf{x} + \mathbf{b}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{x} \in \mathbb{R}^d\) (input vector).
+\item
+  \(W \in \mathbb{R}^{m \times d}\) (weight matrix).
+\item
+  \(\mathbf{b} \in \mathbb{R}^m\) (bias vector).
+\item
+  \(\mathbf{y} \in \mathbb{R}^m\) (output vector).
+\end{itemize}
+
+If we compute the gradient of a loss function \(L(\mathbf{y})\) with
+respect to \(W\), we expect
+\(\nabla_W L \in \mathbb{R}^{m \times d}\)---the same shape as \(W\).
+This consistency is one of the powerful features of matrix calculus.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Scalars = single numbers, vectors = ordered lists, matrices = 2D
+  arrays, tensors = higher-order generalizations.
+\item
+  Shapes must match: the derivative has the same shape as the variable.
+\item
+  Machine learning models rely on all these structures: scalars for
+  hyperparameters, vectors for features, matrices for layers, tensors
+  for data like images and sequences.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Warm-up: Write a vector of dimension 3 with entries \((2, -1, 4)\).
+  Compute its squared norm \(\|\mathbf{v}\|^2\).
+\item
+  Matrix shape check: If \(W \in \mathbb{R}^{4 \times 3}\) and
+  \(\mathbf{x} \in \mathbb{R}^3\), what is the shape of \(W\mathbf{x}\)?
+\item
+  Gradient rule: Let \(f(\mathbf{w}) = \mathbf{a}^\top \mathbf{w}\),
+  where \(\mathbf{a} \in \mathbb{R}^d\). Find \(\nabla_{\mathbf{w}} f\).
+\item
+  Matrix derivative: Let \(f(W) = \mathrm{tr}(AW)\), where
+  \(A \in \mathbb{R}^{m \times d}\). Compute \(\nabla_W f\).
+\item
+  Tensor intuition: An RGB image of size \(32 \times 32\) has 3
+  channels. Represent its shape as a tensor and explain why it is not a
+  simple matrix.
+\end{enumerate}
+
+\subsection{1.3 Notational Conventions}\label{notational-conventions}
+
+Before diving into matrix calculus rules, it is essential to establish a
+clear and consistent notation. In machine learning, confusion often
+arises not from the mathematics itself but from differences in symbols
+and conventions. This section fixes the notation we will use throughout
+the book.
+
+\subsubsection{Scalars, Vectors, Matrices, and
+Tensors}\label{scalars-vectors-matrices-and-tensors}
+
+\begin{itemize}
+\tightlist
+\item
+  Scalars: lowercase italic letters, e.g.~\(x, y, \eta, L\).
+\item
+  Vectors: bold lowercase letters,
+  e.g.~\(\mathbf{x}, \mathbf{w}, \mathbf{b}\).
+\item
+  Matrices: bold uppercase letters, e.g.~\(W, A, X\).
+\item
+  Tensors (order 3+): calligraphic or bold script,
+  e.g.~\(\mathcal{T}, \mathcal{X}\).
+\end{itemize}
+
+Example:
+
+\[
+y = \mathbf{w}^\top \mathbf{x} + b, \qquad \mathbf{w} \in \mathbb{R}^d, \ \mathbf{x} \in \mathbb{R}^d, \ b \in \mathbb{R}.
+\]
+
+\subsubsection{Indices}\label{indices}
+
+\begin{itemize}
+\tightlist
+\item
+  Vector entries: \(x_i\) is the \(i\)-th element of \(\mathbf{x}\).
+\item
+  Matrix entries: \(W_{ij}\) is the element in row \(i\), column \(j\).
+\item
+  Tensors: multi-index notation, e.g.~\(\mathcal{X}_{ijk}\).
+\end{itemize}
+
+Example: If \(W \in \mathbb{R}^{m \times d}\), then
+
+\[
+(W\mathbf{x})_i = \sum_{j=1}^d W_{ij} x_j.
+\]
+
+\subsubsection{Derivatives and
+Gradients}\label{derivatives-and-gradients}
+
+We adopt the ``numerator layout'' convention, which is standard in
+machine learning:
+
+\begin{itemize}
+\item
+  Gradient of a scalar with respect to a vector:
+
+  \[
+  \nabla_{\mathbf{x}} f(\mathbf{x}) = 
+  \begin{bmatrix}
+  \frac{\partial f}{\partial x_1} \\
+  \frac{\partial f}{\partial x_2} \\
+  \vdots \\
+  \frac{\partial f}{\partial x_d}
+  \end{bmatrix}
+  \in \mathbb{R}^d.
+  \]
+\item
+  Jacobian of a vector function
+  \(\mathbf{f}:\mathbb{R}^d \to \mathbb{R}^m\):
+
+  \[
+  J = \frac{\partial \mathbf{f}}{\partial \mathbf{x}^\top} =
+  \begin{bmatrix}
+  \frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_d} \\
+  \vdots & \ddots & \vdots \\
+  \frac{\partial f_m}{\partial x_1} & \cdots & \frac{\partial f_m}{\partial x_d}
+  \end{bmatrix}
+  \in \mathbb{R}^{m \times d}.
+  \]
+\item
+  Gradient with respect to a matrix: \(\nabla_W f(W)\) has the same
+  shape as \(W\). Each entry is
+
+  \[
+  \left(\nabla_W f\right)_{ij} = \frac{\partial f}{\partial W_{ij}}.
+  \]
+\end{itemize}
+
+\subsubsection{Special Operators}\label{special-operators}
+
+\begin{itemize}
+\item
+  Transpose: \(A^\top\).
+\item
+  Trace: \(\mathrm{tr}(A) = \sum_i A_{ii}\).
+\item
+  Determinant: \(\det(A)\).
+\item
+  Norms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Vector \(L^2\)-norm:
+    \(\|\mathbf{x}\| = \sqrt{\mathbf{x}^\top \mathbf{x}}\).
+  \item
+    Frobenius norm: \(\|A\|_F = \sqrt{\mathrm{tr}(A^\top A)}\).
+  \end{itemize}
+\end{itemize}
+
+These operators frequently appear in optimization and regularization.
+
+\subsubsection{Example}\label{example-2}
+
+Let
+
+\[
+f(W) = \|W\mathbf{x} - \mathbf{y}\|^2.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Variables:
+  \(W \in \mathbb{R}^{m \times d}, \ \mathbf{x} \in \mathbb{R}^d, \ \mathbf{y} \in \mathbb{R}^m\).
+\item
+  By convention, \(\nabla_W f(W)\) will also be \(m \times d\).
+\item
+  Each element:
+\end{itemize}
+
+\[
+\frac{\partial f}{\partial W_{ij}} = 2(W\mathbf{x} - \mathbf{y})_i \cdot x_j.
+\]
+
+This consistency in shape and notation makes derivations compact and
+unambiguous.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Always distinguish scalars, vectors, matrices, tensors with clear
+  symbols.
+\item
+  Gradients and Jacobians follow the numerator layout convention.
+\item
+  Derivatives always have the same shape as the variable they are taken
+  with respect to.
+\item
+  Trace and norm operators are powerful tools for expressing compact
+  gradient formulas.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Shape check: If \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x}\) with
+  \(\mathbf{a}, \mathbf{x} \in \mathbb{R}^d\), what is the shape of
+  \(\nabla_{\mathbf{x}} f\)?
+\item
+  Jacobian practice: Let \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\), where
+  \(A \in \mathbb{R}^{m \times d}\). Write down the Jacobian.
+\item
+  Matrix derivative: For \(f(W) = \mathrm{tr}(AW)\), what is
+  \(\nabla_W f\)?
+\item
+  Norm notation: Show that \(\|A\|_F^2 = \mathrm{tr}(A^\top A)\).
+\item
+  Backprop shape check: In a layer
+  \(\mathbf{y} = W\mathbf{x} + \mathbf{b}\), identify the shapes of
+  \(\nabla_W L, \nabla_{\mathbf{b}} L, \nabla_{\mathbf{x}} L\).
+\end{enumerate}
+
+\section{Chapter 2. Review of Linear Algebra
+Essentials}\label{chapter-2.-review-of-linear-algebra-essentials}
+
+\subsection{2.1 Vectors and Dot
+Products}\label{vectors-and-dot-products}
+
+Vectors are the backbone of machine learning. Almost every model
+represents data, parameters, or gradients as vectors. To work with them,
+we need the dot product---a simple operation that connects geometry and
+algebra, and forms the basis of many derivative rules.
+
+\subsubsection{Vectors Recap}\label{vectors-recap}
+
+A vector in \(\mathbb{R}^d\) is an ordered list of \(d\) real numbers:
+
+\[
+\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_d \end{bmatrix}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  The dimension of \(\mathbf{x}\) is \(d\).
+\item
+  Each entry \(x_i\) is a scalar.
+\item
+  Examples in ML: feature vectors, embedding vectors, parameter vectors.
+\end{itemize}
+
+\subsubsection{The Dot Product}\label{the-dot-product}
+
+The dot product (also called inner product) of two vectors
+\(\mathbf{x}, \mathbf{y} \in \mathbb{R}^d\) is:
+
+\[
+\mathbf{x}^\top \mathbf{y} = \sum_{i=1}^d x_i y_i.
+\]
+
+Interpretations:
+
+\begin{itemize}
+\item
+  Algebraic: Weighted sum of corresponding entries.
+\item
+  Geometric:
+
+  \[
+  \mathbf{x}^\top \mathbf{y} = \|\mathbf{x}\| \, \|\mathbf{y}\| \cos \theta,
+  \]
+
+  where \(\theta\) is the angle between vectors.
+\item
+  Computational: A single number summarizing similarity between vectors.
+\end{itemize}
+
+\subsubsection{Examples in Machine
+Learning}\label{examples-in-machine-learning}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Linear regression prediction:
+
+  \[
+  \hat{y} = \mathbf{w}^\top \mathbf{x} + b.
+  \]
+
+  Here, the dot product \(\mathbf{w}^\top \mathbf{x}\) is the model's
+  weighted sum of features.
+\item
+  Cosine similarity (in NLP, recommender systems):
+
+  \[
+  \cos(\theta) = \frac{\mathbf{x}^\top \mathbf{y}}{\|\mathbf{x}\|\|\mathbf{y}\|}.
+  \]
+
+  Used to measure similarity between embeddings.
+\item
+  Gradient expressions: Many derivatives (like quadratic forms) reduce
+  to dot products.
+\end{enumerate}
+
+\subsubsection{Norms and Lengths}\label{norms-and-lengths}
+
+The Euclidean norm (length) of a vector is defined via the dot product:
+
+\[
+\|\mathbf{x}\| = \sqrt{\mathbf{x}^\top \mathbf{x}}.
+\]
+
+This norm measures the magnitude of a vector, which is important for
+regularization (e.g.~L2 penalty in ML).
+
+\subsubsection{Derivatives Involving Dot
+Products}\label{derivatives-involving-dot-products}
+
+Dot products are especially nice because their derivatives are simple:
+
+\begin{itemize}
+\item
+  For \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x}\):
+
+  \[
+  \nabla_{\mathbf{x}} f = \mathbf{a}.
+  \]
+\item
+  For \(f(\mathbf{x}) = \mathbf{x}^\top \mathbf{x}\):
+
+  \[
+  \nabla_{\mathbf{x}} f = 2\mathbf{x}.
+  \]
+\end{itemize}
+
+These results will be used repeatedly when deriving gradients of loss
+functions.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-3}
+
+\begin{itemize}
+\tightlist
+\item
+  The dot product combines two vectors into a scalar, encoding both
+  algebraic and geometric meaning.
+\item
+  Many ML models are linear in nature, relying on dot products between
+  weights and features.
+\item
+  Norms, distances, and similarity measures come directly from dot
+  products.
+\item
+  Gradients of dot products are simple but powerful building blocks in
+  matrix calculus.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-3}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Compute the dot product of \(\mathbf{x} = [2, -1, 3]^\top\) and
+  \(\mathbf{y} = [4, 0, -2]^\top\).
+\item
+  Show that \(\mathbf{x}^\top \mathbf{y} = \mathbf{y}^\top \mathbf{x}\)
+  for any vectors.
+\item
+  For \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x} + c\), compute
+  \(\nabla_{\mathbf{x}} f\).
+\item
+  If \(\mathbf{x} = (1, 2)\) and \(\mathbf{y} = (2, 2)\), compute their
+  cosine similarity.
+\item
+  Prove that the Euclidean distance \(\|\mathbf{x} - \mathbf{y}\|^2\)
+  expands to:
+
+  \[
+  \|\mathbf{x}\|^2 + \|\mathbf{y}\|^2 - 2\mathbf{x}^\top \mathbf{y}.
+  \]
+\end{enumerate}
+
+\subsection{2.2 Matrix Multiplication and Linear
+Maps}\label{matrix-multiplication-and-linear-maps}
+
+Matrix multiplication is the engine of machine learning models. It
+provides a compact way to represent linear maps---functions that
+preserve addition and scalar multiplication. Understanding this
+operation is essential before we can differentiate with respect to
+matrices.
+
+\subsubsection{Linear Maps}\label{linear-maps}
+
+A function \(T: \mathbb{R}^d \to \mathbb{R}^m\) is linear if:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(T(\mathbf{x} + \mathbf{y}) = T(\mathbf{x}) + T(\mathbf{y})\).
+\item
+  \(T(c\mathbf{x}) = cT(\mathbf{x})\) for any scalar \(c\).
+\end{enumerate}
+
+Every linear map can be written as matrix multiplication:
+
+\[
+T(\mathbf{x}) = W\mathbf{x}, \quad W \in \mathbb{R}^{m \times d}.
+\]
+
+\subsubsection{Matrix Multiplication
+Definition}\label{matrix-multiplication-definition}
+
+If \(W \in \mathbb{R}^{m \times d}\) and
+\(\mathbf{x} \in \mathbb{R}^d\), then:
+
+\[
+(W\mathbf{x})_i = \sum_{j=1}^d W_{ij} x_j.
+\]
+
+This produces a vector in \(\mathbb{R}^m\).
+
+More generally, if \(A \in \mathbb{R}^{m \times d}\) and
+\(B \in \mathbb{R}^{d \times n}\), their product
+\(C = AB \in \mathbb{R}^{m \times n}\) has entries:
+
+\[
+C_{ij} = \sum_{k=1}^d A_{ik} B_{kj}.
+\]
+
+\subsubsection{Examples in Machine
+Learning}\label{examples-in-machine-learning-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Fully connected layer in a neural network:
+
+  \[
+  \mathbf{y} = W\mathbf{x} + \mathbf{b}, \quad W \in \mathbb{R}^{m \times d}.
+  \]
+\item
+  Batch of inputs: If \(X \in \mathbb{R}^{d \times n}\) contains \(n\)
+  column vectors, then
+
+  \[
+  Y = WX \in \mathbb{R}^{m \times n}
+  \]
+
+  gives all outputs at once.
+\item
+  Data as a design matrix: Rows of \(X \in \mathbb{R}^{n \times d}\)
+  hold samples, and
+
+  \[
+  Xw \in \mathbb{R}^n
+  \]
+
+  produces predictions for all samples simultaneously.
+\end{enumerate}
+
+\subsubsection{Geometric Meaning}\label{geometric-meaning}
+
+\begin{itemize}
+\item
+  Matrix multiplication transforms space:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Stretching, rotating, or shearing vectors.
+  \item
+    Mapping \(\mathbb{R}^d\) into \(\mathbb{R}^m\).
+  \end{itemize}
+\item
+  Each row of \(W\) defines one output coordinate as a linear
+  combination of input coordinates.
+\end{itemize}
+
+\subsubsection{Derivatives and
+Gradients}\label{derivatives-and-gradients-1}
+
+Matrix multiplication appears in nearly every gradient calculation.
+Useful facts:
+
+\begin{itemize}
+\item
+  For \(f(W) = W\mathbf{x}\),
+
+  \[
+  \frac{\partial f}{\partial W_{ij}} = x_j.
+  \]
+\item
+  For a scalar function \(f(\mathbf{y})\) where
+  \(\mathbf{y} = W\mathbf{x}\):
+
+  \[
+  \nabla_W f = \nabla_\mathbf{y} f \cdot \mathbf{x}^\top.
+  \]
+\end{itemize}
+
+This is the foundation of backpropagation in linear layers.
+
+\subsubsection{Example}\label{example-3}
+
+Let
+
+\[
+f(W) = \|W\mathbf{x} - \mathbf{y}\|^2.
+\]
+
+\begin{itemize}
+\item
+  Step 1: Expand:
+
+  \[
+  f(W) = (W\mathbf{x} - \mathbf{y})^\top (W\mathbf{x} - \mathbf{y}).
+  \]
+\item
+  Step 2: Differentiate using chain rule:
+
+  \[
+  \nabla_W f = 2(W\mathbf{x} - \mathbf{y}) \mathbf{x}^\top.
+  \]
+\end{itemize}
+
+This formula is ubiquitous in machine learning---essentially the
+gradient of squared error with respect to weights.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-4}
+
+\begin{itemize}
+\tightlist
+\item
+  Linear maps are represented by matrices; matrix multiplication
+  implements them.
+\item
+  Each row of a matrix defines a linear equation for the output.
+\item
+  In ML, matrix multiplication is used for layers, batches, and data
+  transformations.
+\item
+  Gradients involving \(W\mathbf{x}\) reduce neatly to outer products,
+  forming the basis of backpropagation.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-4}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Compute \(C = AB\) where
+
+  \[
+  A = \begin{bmatrix}1 & 2 \\ 0 & -1 \end{bmatrix}, \quad
+  B = \begin{bmatrix} 2 & 0 \\ 1 & 3 \end{bmatrix}.
+  \]
+\item
+  If \(W \in \mathbb{R}^{2 \times 3}\) and
+  \(\mathbf{x} \in \mathbb{R}^3\), what is the shape of \(W\mathbf{x}\)?
+\item
+  Show that the composition of two linear maps is another linear map,
+  and identify its matrix.
+\item
+  Let \(f(W) = \mathbf{a}^\top W\mathbf{x}\). Find \(\nabla_W f\).
+\item
+  Derive the gradient of \(f(W) = \|WX - Y\|_F^2\), where \(X, Y\) are
+  given matrices.
+\end{enumerate}
+
+\subsection{2.3 Transpose, Trace, and
+Determinant}\label{transpose-trace-and-determinant}
+
+Beyond multiplication, three matrix operations---transpose, trace, and
+determinant---play a central role in machine learning and matrix
+calculus. They provide compact ways to express derivatives and appear in
+optimization, regularization, and probabilistic models.
+
+\subsubsection{The Transpose}\label{the-transpose}
+
+For a matrix \(A \in \mathbb{R}^{m \times n}\), the transpose
+\(A^\top \in \mathbb{R}^{n \times m}\) is defined by:
+
+\[
+(A^\top)_{ij} = A_{ji}.
+\]
+
+Properties:
+
+\begin{itemize}
+\tightlist
+\item
+  \((A^\top)^\top = A\).
+\item
+  \((AB)^\top = B^\top A^\top\).
+\item
+  \((\mathbf{x}^\top \mathbf{y})^\top = \mathbf{y}^\top \mathbf{x}\)
+  (dot product symmetry).
+\end{itemize}
+
+Example in ML: In least squares,
+
+\[
+\hat{\mathbf{w}} = (X^\top X)^{-1} X^\top \mathbf{y}.
+\]
+
+The transpose moves between feature space and sample space.
+
+\subsubsection{The Trace}\label{the-trace}
+
+For \(A \in \mathbb{R}^{n \times n}\), the trace is the sum of diagonal
+elements:
+
+\[
+\mathrm{tr}(A) = \sum_{i=1}^n A_{ii}.
+\]
+
+Key properties:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathrm{tr}(A^\top) = \mathrm{tr}(A)\).
+\item
+  \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\) (cyclic property).
+\item
+  \(\mathrm{tr}(\mathbf{x}\mathbf{y}^\top) = \mathbf{y}^\top \mathbf{x}\).
+\end{itemize}
+
+Why useful? Many matrix derivatives simplify to trace form:
+
+\[
+\nabla_X \, \mathrm{tr}(AX) = A^\top.
+\]
+
+Example in ML: Regularization terms, like Frobenius norm:
+
+\[
+\|W\|_F^2 = \mathrm{tr}(W^\top W).
+\]
+
+\subsubsection{The Determinant}\label{the-determinant}
+
+For \(A \in \mathbb{R}^{n \times n}\), the determinant is a scalar
+denoted \(\det(A)\). Geometrically, it represents the volume scaling
+factor of the linear map \(A\).
+
+Properties:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\det(AB) = \det(A)\det(B)\).
+\item
+  \(\det(A^\top) = \det(A)\).
+\item
+  \(A\) invertible \(\iff \det(A) \neq 0\).
+\end{itemize}
+
+Derivatives:
+
+\begin{itemize}
+\item
+  Gradient of \(\det(A)\):
+
+  \[
+  \nabla_A \det(A) = \det(A) (A^{-1})^\top.
+  \]
+\item
+  Gradient of \(\log \det(A)\):
+
+  \[
+  \nabla_A \log \det(A) = (A^{-1})^\top.
+  \]
+\end{itemize}
+
+Example in ML: In probabilistic models, Gaussian log-likelihood
+includes:
+
+\[
+-\tfrac{1}{2} \log \det(\Sigma).
+\]
+
+This is why \(\log \det\) derivatives are fundamental.
+
+\subsubsection{Example}\label{example-4}
+
+Consider a Gaussian distribution with covariance matrix \(\Sigma\):
+
+\[
+\log p(\mathbf{x}) = -\tfrac{1}{2} \left[ (\mathbf{x}-\mu)^\top \Sigma^{-1} (\mathbf{x}-\mu) + \log \det(\Sigma) + d\log(2\pi) \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  The quadratic term uses transpose.
+\item
+  The log determinant term uses determinant derivative.
+\item
+  Matrix calculus makes both differentiable with respect to \(\Sigma\).
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Transpose flips dimensions and is essential in dot products and
+  adjoints.
+\item
+  Trace compactly encodes sums of diagonals, and is powerful in
+  expressing derivatives.
+\item
+  Determinant connects linear maps to geometry and probabilistic
+  modeling.
+\item
+  Derivatives involving these operations are standard building blocks
+  for ML.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-5}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Show that \(\mathrm{tr}(AB) = \mathrm{tr}(BA)\) when
+  \(A \in \mathbb{R}^{m \times n}\), \(B \in \mathbb{R}^{n \times m}\).
+\item
+  Compute \(\nabla_X \, \mathrm{tr}(AX^\top)\), where \(A\) is fixed.
+\item
+  For \(f(W) = \|W\|_F^2\), show that \(\nabla_W f = 2W\).
+\item
+  If \(A = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix}\), compute
+  \(\det(A)\) and \(\nabla_A \log \det(A)\).
+\item
+  Explain why \(\log \det(\Sigma)\) appears in the Gaussian
+  log-likelihood.
+\end{enumerate}
+
+\subsection{2.4 Norms and Inner
+Products}\label{norms-and-inner-products}
+
+Norms measure the size of vectors and matrices, while inner products
+measure their similarity. Both are fundamental in optimization,
+regularization, and gradient-based learning.
+
+\subsubsection{Vector Norms}\label{vector-norms}
+
+The most common norm is the \(L^2\) norm (Euclidean norm):
+
+\[
+\|\mathbf{x}\|_2 = \sqrt{\mathbf{x}^\top \mathbf{x}}.
+\]
+
+Other norms:
+
+\begin{itemize}
+\tightlist
+\item
+  \(L^1\) norm: \(\|\mathbf{x}\|_1 = \sum_i |x_i|\).
+\item
+  \(L^\infty\) norm: \(\|\mathbf{x}\|_\infty = \max_i |x_i|\).
+\end{itemize}
+
+Why important in ML?
+
+\begin{itemize}
+\tightlist
+\item
+  \(L^2\) is used in ridge regression (weight decay).
+\item
+  \(L^1\) is used in LASSO for sparsity.
+\end{itemize}
+
+\subsubsection{Matrix Norms}\label{matrix-norms}
+
+The most common is the Frobenius norm:
+
+\[
+\|W\|_F = \sqrt{\sum_{i,j} W_{ij}^2} = \sqrt{\mathrm{tr}(W^\top W)}.
+\]
+
+Other useful matrix norms:
+
+\begin{itemize}
+\tightlist
+\item
+  Spectral norm: largest singular value of \(W\).
+\item
+  Nuclear norm: sum of singular values (used in low-rank
+  approximations).
+\end{itemize}
+
+Example in ML: Regularizing neural networks often involves penalties
+like
+
+\[
+\lambda \|W\|_F^2.
+\]
+
+\subsubsection{Inner Products}\label{inner-products}
+
+The dot product is a special case of an inner product. In general:
+
+\begin{itemize}
+\item
+  For vectors:
+
+  \[
+  \langle \mathbf{x}, \mathbf{y} \rangle = \mathbf{x}^\top \mathbf{y}.
+  \]
+\item
+  For matrices (Frobenius inner product):
+
+  \[
+  \langle A, B \rangle = \mathrm{tr}(A^\top B) = \sum_{i,j} A_{ij} B_{ij}.
+  \]
+\end{itemize}
+
+This generalizes the idea of similarity to higher dimensions.
+
+\subsubsection{Derivatives of Norms}\label{derivatives-of-norms}
+
+Norms are differentiable (except at singular points like
+\(\mathbf{x} = 0\) for \(L^1\)):
+
+\begin{itemize}
+\item
+  For
+  \(f(\mathbf{x}) = \|\mathbf{x}\|_2^2 = \mathbf{x}^\top \mathbf{x}\):
+
+  \[
+  \nabla_{\mathbf{x}} f = 2\mathbf{x}.
+  \]
+\item
+  For \(f(W) = \|W\|_F^2 = \mathrm{tr}(W^\top W)\):
+
+  \[
+  \nabla_W f = 2W.
+  \]
+\end{itemize}
+
+These formulas are widely used in gradient descent with regularization.
+
+\subsubsection{Examples in Machine
+Learning}\label{examples-in-machine-learning-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Regularization in regression: Ridge regression minimizes:
+
+  \[
+  L(w) = \|Xw - y\|^2 + \lambda \|w\|^2.
+  \]
+\item
+  Weight decay in deep learning: Neural network loss functions often add
+  \(\lambda \|W\|_F^2\) to discourage overfitting.
+\item
+  Similarity search:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Cosine similarity = normalized inner product.
+  \item
+    Euclidean distance = norm difference.
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-6}
+
+\begin{itemize}
+\tightlist
+\item
+  Norms measure size; inner products measure similarity.
+\item
+  \(L^2\) norm is the default in ML, but \(L^1\) encourages sparsity.
+\item
+  Frobenius norm is the natural extension of the Euclidean norm to
+  matrices.
+\item
+  Gradients of norms are simple and form the basis of many regularizers.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute \(\|\mathbf{x}\|_1, \|\mathbf{x}\|_2, \|\mathbf{x}\|_\infty\)
+  for \(\mathbf{x} = (3, -4, 0)\).
+\item
+  Show that \(\|W\|_F^2 = \mathrm{tr}(W^\top W)\) for any \(W\).
+\item
+  Compute \(\nabla_{\mathbf{x}} \|\mathbf{x}\|_2^2\).
+\item
+  For \(L(w) = \|Xw - y\|^2 + \lambda \|w\|^2\), derive \(\nabla_w L\).
+\item
+  Explain why \(L^1\) regularization tends to produce sparse solutions,
+  while \(L^2\) does not.
+\end{enumerate}
+
+\section{Chapter 3. Limits and Differentiation
+Basics}\label{chapter-3.-limits-and-differentiation-basics}
+
+\subsection{3.1 From Scalar Calculus to Vector
+Calculus}\label{from-scalar-calculus-to-vector-calculus}
+
+Calculus begins with scalar functions of a scalar variable. In machine
+learning, we extend these ideas to vector-valued variables and
+matrix-valued functions. The key is to see differentiation as a
+generalization of linear approximation.
+
+\subsubsection{Scalar Functions}\label{scalar-functions}
+
+For \(f:\mathbb{R} \to \mathbb{R}\), the derivative at \(x\) is:
+
+\[
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}.
+\]
+
+This gives the slope of the tangent line and the rate of change of
+\(f\).
+
+\subsubsection{From Scalars to Vectors}\label{from-scalars-to-vectors}
+
+For \(f:\mathbb{R}^d \to \mathbb{R}\), the derivative is no longer a
+single number but a gradient vector:
+
+\[
+\nabla_{\mathbf{x}} f(\mathbf{x}) = 
+\begin{bmatrix}
+\frac{\partial f}{\partial x_1} \\
+\frac{\partial f}{\partial x_2} \\
+\vdots \\
+\frac{\partial f}{\partial x_d}
+\end{bmatrix}.
+\]
+
+The gradient points in the direction of steepest ascent.
+
+Example: If \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x}\), then
+
+\[
+\nabla_{\mathbf{x}} f = \mathbf{a}.
+\]
+
+\subsubsection{Vector-Valued Functions}\label{vector-valued-functions}
+
+For \(\mathbf{f}:\mathbb{R}^d \to \mathbb{R}^m\), the derivative is the
+Jacobian matrix:
+
+\[
+J = \frac{\partial \mathbf{f}}{\partial \mathbf{x}^\top} =
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_d} \\
+\vdots & \ddots & \vdots \\
+\frac{\partial f_m}{\partial x_1} & \cdots & \frac{\partial f_m}{\partial x_d}
+\end{bmatrix}.
+\]
+
+Each row gives the gradient of one output with respect to the inputs.
+
+Example: If \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\), with
+\(A \in \mathbb{R}^{m \times d}\), then
+
+\[
+J = A.
+\]
+
+\subsubsection{Linear Approximation
+Viewpoint}\label{linear-approximation-viewpoint}
+
+Differentiation means approximating a function locally by a linear map:
+
+\[
+f(\mathbf{x} + \Delta \mathbf{x}) \approx f(\mathbf{x}) + \nabla f(\mathbf{x})^\top \Delta \mathbf{x}.
+\]
+
+For vector functions:
+
+\[
+\mathbf{f}(\mathbf{x} + \Delta \mathbf{x}) \approx \mathbf{f}(\mathbf{x}) + J \Delta \mathbf{x}.
+\]
+
+This perspective makes gradients and Jacobians natural generalizations
+of the derivative.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-7}
+
+\begin{itemize}
+\tightlist
+\item
+  Derivatives generalize from slopes of lines to gradients and
+  Jacobians.
+\item
+  A scalar function's derivative becomes a gradient vector.
+\item
+  A vector function's derivative becomes a Jacobian matrix.
+\item
+  Linear approximation unifies scalar and vector calculus.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-7}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Compute \(\nabla_{\mathbf{x}} (\mathbf{a}^\top \mathbf{x})\).
+\item
+  Let \(f(\mathbf{x}) = \|\mathbf{x}\|^2\). Find
+  \(\nabla_{\mathbf{x}} f\).
+\item
+  If \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\), show that its Jacobian is
+  \(A\).
+\item
+  Verify the linear approximation: for \(f(x) = x^2\), check that
+
+  \[
+  f(x+h) \approx f(x) + f'(x)h
+  \]
+
+  when \(h\) is small.
+\item
+  For \(\mathbf{f}(\mathbf{x}) = (x_1^2, x_1x_2, e^{x_2})^\top\),
+  compute the Jacobian.
+\end{enumerate}
+
+\subsection{3.2 Derivatives as Linear
+Maps}\label{derivatives-as-linear-maps}
+
+The most general way to think about derivatives is as linear maps. A
+derivative is not just a number or a vector; it is the best linear
+approximation of how a function changes with its input.
+
+\subsubsection{Scalar Case}\label{scalar-case}
+
+For \(f:\mathbb{R} \to \mathbb{R}\), the derivative at \(x\) is a scalar
+\(f'(x)\). The approximation is:
+
+\[
+f(x+h) \approx f(x) + f'(x)h.
+\]
+
+Here, the derivative is a linear map \(h \mapsto f'(x)h\).
+
+\subsubsection{Vector-to-Scalar Case}\label{vector-to-scalar-case}
+
+For \(f:\mathbb{R}^d \to \mathbb{R}\), the derivative is the gradient
+vector:
+
+\[
+\nabla f(\mathbf{x}) =
+\begin{bmatrix}
+\frac{\partial f}{\partial x_1} \\
+\vdots \\
+\frac{\partial f}{\partial x_d}
+\end{bmatrix}.
+\]
+
+The linear approximation is:
+
+\[
+f(\mathbf{x} + \Delta \mathbf{x}) \approx f(\mathbf{x}) + \nabla f(\mathbf{x})^\top \Delta \mathbf{x}.
+\]
+
+Thus the gradient represents a linear functional on perturbations
+\(\Delta \mathbf{x}\).
+
+\subsubsection{Vector-to-Vector Case}\label{vector-to-vector-case}
+
+For \(\mathbf{f}:\mathbb{R}^d \to \mathbb{R}^m\), the derivative is the
+Jacobian matrix \(J\):
+
+\[
+\mathbf{f}(\mathbf{x} + \Delta \mathbf{x}) \approx \mathbf{f}(\mathbf{x}) + J \Delta \mathbf{x}.
+\]
+
+Here, \(J\) is the linear map that approximates how small changes in
+input affect the output vector.
+
+Example: If \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\), then the Jacobian
+is exactly \(A\).
+
+\subsubsection{Matrix-to-Scalar Case}\label{matrix-to-scalar-case}
+
+For \(f:\mathbb{R}^{m \times n} \to \mathbb{R}\), the derivative is a
+matrix of the same shape:
+
+\[
+\nabla_W f = \left[ \frac{\partial f}{\partial W_{ij}} \right].
+\]
+
+The approximation is:
+
+\[
+f(W + \Delta W) \approx f(W) + \langle \nabla_W f, \Delta W \rangle,
+\]
+
+where \(\langle A, B \rangle = \mathrm{tr}(A^\top B)\) is the Frobenius
+inner product.
+
+\subsubsection{Matrix-to-Matrix Case}\label{matrix-to-matrix-case}
+
+For \(F:\mathbb{R}^{m \times n} \to \mathbb{R}^{p \times q}\), the
+derivative is a linear operator mapping \(\Delta W\) to \(\Delta F\).
+This operator can be represented by a large block matrix, but in
+practice we use compact rules (chain rule, product rule) instead.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-8}
+
+\begin{itemize}
+\tightlist
+\item
+  Derivatives generalize as linear maps: slope → gradient → Jacobian →
+  operator.
+\item
+  Gradients are linear functionals, Jacobians are linear operators.
+\item
+  Approximations use inner products: vector dot product or Frobenius
+  inner product.
+\item
+  This perspective makes matrix calculus systematic and unifying.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-8}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Show that \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x}\) satisfies
+
+  \[
+  f(\mathbf{x} + \Delta \mathbf{x}) = f(\mathbf{x}) + \mathbf{a}^\top \Delta \mathbf{x}.
+  \]
+\item
+  Verify that for \(f(W) = \mathrm{tr}(AW)\), the linear approximation
+  is
+
+  \[
+  f(W+\Delta W) = f(W) + \mathrm{tr}(A^\top \Delta W).
+  \]
+\item
+  Compute the Jacobian of
+  \(\mathbf{f}(x_1, x_2) = (x_1^2, \sin(x_2))^\top\).
+\item
+  For \(f(W) = \|W\|_F^2\), show that
+
+  \[
+  f(W + \Delta W) \approx f(W) + \langle 2W, \Delta W \rangle.
+  \]
+\item
+  Explain why viewing derivatives as linear maps helps unify scalar,
+  vector, and matrix calculus.
+\end{enumerate}
+
+\subsection{3.3 Gradients and Jacobians}\label{gradients-and-jacobians}
+
+Gradients and Jacobians are the two most common derivative structures in
+machine learning. They capture how functions change with respect to
+vectors and are the building blocks of backpropagation.
+
+\subsubsection{Gradient}\label{gradient}
+
+For a scalar function \(f:\mathbb{R}^d \to \mathbb{R}\), the derivative
+is the gradient vector:
+
+\[
+\nabla_{\mathbf{x}} f(\mathbf{x}) =
+\begin{bmatrix}
+\frac{\partial f}{\partial x_1} \\
+\frac{\partial f}{\partial x_2} \\
+\vdots \\
+\frac{\partial f}{\partial x_d}
+\end{bmatrix}.
+\]
+
+Properties:
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: same dimension as \(\mathbf{x}\).
+\item
+  Direction: points to steepest ascent of \(f\).
+\item
+  Magnitude: equals rate of change in that direction.
+\end{itemize}
+
+Example: If \(f(\mathbf{x}) = \|\mathbf{x}\|^2\), then
+\(\nabla f = 2\mathbf{x}\).
+
+\subsubsection{Jacobian}\label{jacobian}
+
+For a vector function \(\mathbf{f}:\mathbb{R}^d \to \mathbb{R}^m\), the
+derivative is the Jacobian matrix:
+
+\[
+J = \frac{\partial \mathbf{f}}{\partial \mathbf{x}^\top} =
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_d} \\
+\vdots & \ddots & \vdots \\
+\frac{\partial f_m}{\partial x_1} & \cdots & \frac{\partial f_m}{\partial x_d}
+\end{bmatrix}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Each row is the gradient of one component function \(f_i\).
+\item
+  Shape: \(m \times d\).
+\end{itemize}
+
+Example: If \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\), with
+\(A \in \mathbb{R}^{m \times d}\), then
+
+\[
+J = A.
+\]
+
+\subsubsection{Relationship Between Gradient and
+Jacobian}\label{relationship-between-gradient-and-jacobian}
+
+\begin{itemize}
+\tightlist
+\item
+  A gradient is a special case of a Jacobian when \(m=1\).
+\item
+  Gradient: column vector in \(\mathbb{R}^d\).
+\item
+  Jacobian: full matrix in \(\mathbb{R}^{m \times d}\).
+\end{itemize}
+
+Thus, the Jacobian generalizes the gradient to vector outputs.
+
+\subsubsection{Chain Rule with
+Jacobians}\label{chain-rule-with-jacobians}
+
+If \(\mathbf{y} = \mathbf{f}(\mathbf{x})\) and
+\(\mathbf{z} = \mathbf{g}(\mathbf{y})\), then:
+
+\[
+\frac{\partial \mathbf{z}}{\partial \mathbf{x}^\top} = 
+\frac{\partial \mathbf{z}}{\partial \mathbf{y}^\top} \cdot \frac{\partial \mathbf{y}}{\partial \mathbf{x}^\top}.
+\]
+
+This chain rule underlies backpropagation in neural networks.
+
+\subsubsection{Example}\label{example-5}
+
+Let \(\mathbf{f}:\mathbb{R}^2 \to \mathbb{R}^2\) be defined by:
+
+\[
+\mathbf{f}(x_1, x_2) =
+\begin{bmatrix}
+x_1^2 + x_2 \\
+\sin(x_1) + e^{x_2}
+\end{bmatrix}.
+\]
+
+The Jacobian is:
+
+\[
+J =
+\begin{bmatrix}
+2x_1 & 1 \\
+\cos(x_1) & e^{x_2}
+\end{bmatrix}.
+\]
+
+\subsubsection{Key Takeaways}\label{key-takeaways-9}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradients: derivatives of scalar-valued functions.
+\item
+  Jacobians: derivatives of vector-valued functions.
+\item
+  Gradients are special cases of Jacobians.
+\item
+  Chain rule with Jacobians is the basis of backpropagation.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-9}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute \(\nabla f(\mathbf{x})\) for
+  \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x} + b\).
+\item
+  For \(f(\mathbf{x}) = \|\mathbf{x}\|^2\), verify that the gradient is
+  \(2\mathbf{x}\).
+\item
+  Let \(\mathbf{f}(x_1, x_2) = (x_1x_2, \, x_1 + x_2^2)^\top\). Find the
+  Jacobian.
+\item
+  Show that the Jacobian of \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\) is
+  \(A\).
+\item
+  Use the chain rule to compute \(\nabla f(\mathbf{x})\) for
+  \(f(\mathbf{x}) = \sigma(\mathbf{a}^\top \mathbf{x})\), where
+  \(\sigma(u) = 1/(1+e^{-u})\).
+\end{enumerate}
+
+\subsection{3.4 Higher-Order Derivatives
+(Hessians)}\label{higher-order-derivatives-hessians}
+
+First-order derivatives (gradients and Jacobians) capture local rates of
+change. Second-order derivatives capture curvature, which is essential
+for understanding optimization landscapes in machine learning. The most
+important object here is the Hessian matrix.
+
+\subsubsection{Second Derivatives in One
+Dimension}\label{second-derivatives-in-one-dimension}
+
+For \(f:\mathbb{R} \to \mathbb{R}\), the second derivative is:
+
+\[
+f''(x) = \frac{d^2 f}{dx^2}.
+\]
+
+It measures curvature:
+
+\begin{itemize}
+\tightlist
+\item
+  \(f''(x) > 0\): convex (curves upward).
+\item
+  \(f''(x) < 0\): concave (curves downward).
+\end{itemize}
+
+\subsubsection{The Hessian Matrix}\label{the-hessian-matrix}
+
+For \(f:\mathbb{R}^d \to \mathbb{R}\), the Hessian is the square matrix
+of second partial derivatives:
+
+\[
+H(f)(\mathbf{x}) =
+\begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_d} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \cdots & \frac{\partial^2 f}{\partial x_2 \partial x_d} \\
+\vdots & \vdots & \ddots & \vdots \\
+\frac{\partial^2 f}{\partial x_d \partial x_1} & \frac{\partial^2 f}{\partial x_d \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_d^2}
+\end{bmatrix}.
+\]
+
+Properties:
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: \(d \times d\).
+\item
+  Symmetric if \(f\) has continuous second derivatives (Clairaut's
+  theorem).
+\item
+  Encodes local curvature in all directions.
+\end{itemize}
+
+\subsubsection{Quadratic Approximation}\label{quadratic-approximation}
+
+The Hessian enables a second-order Taylor expansion:
+
+\[
+f(\mathbf{x} + \Delta \mathbf{x}) \approx f(\mathbf{x}) 
++ \nabla f(\mathbf{x})^\top \Delta \mathbf{x} 
++ \tfrac{1}{2} \Delta \mathbf{x}^\top H(f)(\mathbf{x}) \, \Delta \mathbf{x}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  First term: value.
+\item
+  Second term: slope (linear approximation).
+\item
+  Third term: curvature correction.
+\end{itemize}
+
+\subsubsection{Example}\label{example-6}
+
+Let \(f(\mathbf{x}) = \tfrac{1}{2}\mathbf{x}^\top Q \mathbf{x}\), where
+\(Q\) is symmetric.
+
+\begin{itemize}
+\tightlist
+\item
+  Gradient: \(\nabla f = Q\mathbf{x}\).
+\item
+  Hessian: \(H = Q\).
+\end{itemize}
+
+Thus quadratic forms have constant Hessians.
+
+\subsubsection{Role in Optimization}\label{role-in-optimization}
+
+\begin{itemize}
+\tightlist
+\item
+  The Hessian indicates whether a stationary point is a minimum,
+  maximum, or saddle point.
+\item
+  Positive definite Hessian → local minimum.
+\item
+  Negative definite Hessian → local maximum.
+\item
+  Mixed eigenvalues → saddle point.
+\end{itemize}
+
+In ML, this analysis explains why loss surfaces can have flat regions
+and saddle points.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-10}
+
+\begin{itemize}
+\tightlist
+\item
+  Hessians are second-order generalizations of derivatives.
+\item
+  They measure curvature and guide optimization algorithms.
+\item
+  Quadratic approximation connects gradients and Hessians.
+\item
+  In ML, Hessians appear in Newton's method, natural gradient methods,
+  and curvature-aware optimizers.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-10}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the Hessian of \(f(x) = x^3\).
+\item
+  For \(f(\mathbf{x}) = x_1^2 + 3x_1x_2 + 2x_2^2\), compute the gradient
+  and Hessian.
+\item
+  Show that if
+  \(f(\mathbf{x}) = \tfrac{1}{2}\mathbf{x}^\top Q \mathbf{x}\), then the
+  Hessian is \(Q\).
+\item
+  Explain why the Hessian of a linear function
+  \(f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x}\) is zero.
+\item
+  Consider \(f(\mathbf{x}) = \log(1 + e^{\mathbf{a}^\top \mathbf{x}})\).
+  Compute its gradient and Hessian.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Part II. Matrix Calculus}\label{part-ii.-matrix-calculus}
+
+\section{Chapter 4. Gradients with Respect to
+Vectors}\label{chapter-4.-gradients-with-respect-to-vectors}
+
+\subsection{4.1 Gradient of Linear
+Functions}\label{gradient-of-linear-functions}
+
+The simplest and most fundamental objects in matrix calculus are linear
+functions. They are building blocks for more complex models, and their
+derivatives are straightforward yet essential for optimization in
+machine learning.
+
+\subsubsection{Scalar Linear Function}\label{scalar-linear-function}
+
+For \(f:\mathbb{R}^d \to \mathbb{R}\),
+
+\[
+f(\mathbf{x}) = \mathbf{a}^\top \mathbf{x} + b,
+\]
+
+where \(\mathbf{a} \in \mathbb{R}^d\) and \(b \in \mathbb{R}\).
+
+Gradient:
+
+\[
+\nabla_{\mathbf{x}} f = \mathbf{a}.
+\]
+
+The derivative is simply the coefficient vector.
+
+\subsubsection{Vector Linear Function}\label{vector-linear-function}
+
+For \(\mathbf{f}:\mathbb{R}^d \to \mathbb{R}^m\),
+
+\[
+\mathbf{f}(\mathbf{x}) = A\mathbf{x} + \mathbf{b},
+\]
+
+where \(A \in \mathbb{R}^{m \times d}\) and
+\(\mathbf{b} \in \mathbb{R}^m\).
+
+Jacobian:
+
+\[
+\frac{\partial \mathbf{f}}{\partial \mathbf{x}^\top} = A.
+\]
+
+Each row of \(A\) gives the gradient of one component of \(\mathbf{f}\).
+
+\subsubsection{Matrix-By-Vector Case}\label{matrix-by-vector-case}
+
+For a scalar function of a matrix,
+
+\[
+f(W) = \mathbf{a}^\top W\mathbf{x},
+\]
+
+with \(\mathbf{a} \in \mathbb{R}^m\), \(\mathbf{x} \in \mathbb{R}^d\),
+and \(W \in \mathbb{R}^{m \times d}\).
+
+Gradient with respect to \(W\):
+
+\[
+\nabla_W f = \mathbf{a}\mathbf{x}^\top.
+\]
+
+This is an outer product of two vectors.
+
+\subsubsection{Example in Machine
+Learning}\label{example-in-machine-learning}
+
+In linear regression,
+
+\[
+\hat{y} = \mathbf{w}^\top \mathbf{x} + b,
+\]
+
+the gradient with respect to \(\mathbf{w}\) is:
+
+\[
+\nabla_{\mathbf{w}} \hat{y} = \mathbf{x}.
+\]
+
+In matrix form, for a batch \(X \in \mathbb{R}^{n \times d}\),
+
+\[
+\hat{\mathbf{y}} = X\mathbf{w}, \qquad \nabla_{\mathbf{w}} \hat{\mathbf{y}} = X^\top.
+\]
+
+\subsubsection{Key Takeaways}\label{key-takeaways-11}
+
+\begin{itemize}
+\tightlist
+\item
+  Linear functions have constant derivatives.
+\item
+  Gradient of a dot product is the coefficient vector.
+\item
+  Gradients with respect to matrices often reduce to outer products.
+\item
+  These results are used repeatedly in regression and neural network
+  layers.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-11}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute \(\nabla_{\mathbf{x}} (\mathbf{c}^\top \mathbf{x})\).
+\item
+  For \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\), find the Jacobian.
+\item
+  Show that if \(f(W) = \mathbf{a}^\top W\mathbf{x}\), then
+  \(\nabla_W f = \mathbf{a}\mathbf{x}^\top\).
+\item
+  In linear regression, derive
+  \(\nabla_{\mathbf{w}} (y - \mathbf{w}^\top \mathbf{x})^2\).
+\item
+  For \(f(\mathbf{x}) = \mathbf{1}^\top \mathbf{x}\), what is
+  \(\nabla_{\mathbf{x}} f\)?
+\end{enumerate}
+
+\subsection{4.2 Gradient of Quadratic
+Forms}\label{gradient-of-quadratic-forms}
+
+Quadratic functions are fundamental in optimization. They combine linear
+terms with squared terms and capture curvature. Their gradients form the
+basis of least squares, ridge regression, and many loss functions in
+machine learning.
+
+\subsubsection{Scalar Quadratic Form}\label{scalar-quadratic-form}
+
+For \(f:\mathbb{R}^d \to \mathbb{R}\),
+
+\[
+f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x},
+\]
+
+where \(A \in \mathbb{R}^{d \times d}\).
+
+Gradient:
+
+\[
+\nabla_{\mathbf{x}} f = (A + A^\top)\mathbf{x}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  If \(A\) is symmetric: \(\nabla f = 2A\mathbf{x}\).
+\item
+  If \(A = I\): \(\nabla f = 2\mathbf{x}\), the standard Euclidean
+  gradient.
+\end{itemize}
+
+\subsubsection{Adding Linear and Constant
+Terms}\label{adding-linear-and-constant-terms}
+
+General quadratic function:
+
+\[
+f(\mathbf{x}) = \tfrac{1}{2}\mathbf{x}^\top Q \mathbf{x} + \mathbf{b}^\top \mathbf{x} + c,
+\]
+
+with \(Q \in \mathbb{R}^{d \times d}\) symmetric.
+
+Gradient:
+
+\[
+\nabla_{\mathbf{x}} f = Q\mathbf{x} + \mathbf{b}.
+\]
+
+Hessian:
+
+\[
+H(f) = Q.
+\]
+
+\subsubsection{Matrix Form with Trace}\label{matrix-form-with-trace}
+
+Quadratics can be written compactly using the trace operator:
+
+\[
+f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} = \mathrm{tr}(\mathbf{x}^\top A \mathbf{x}) = \mathrm{tr}(A \mathbf{x}\mathbf{x}^\top).
+\]
+
+This makes differentiation with respect to \(A\) easier.
+
+Gradient with respect to \(A\):
+
+\[
+\nabla_A f = \mathbf{x}\mathbf{x}^\top.
+\]
+
+\subsubsection{Example in Machine
+Learning}\label{example-in-machine-learning-1}
+
+In ridge regression, the loss is:
+
+\[
+L(\mathbf{w}) = \|X\mathbf{w} - \mathbf{y}\|^2 + \lambda \|\mathbf{w}\|^2.
+\]
+
+Expanding:
+
+\[
+L(\mathbf{w}) = \mathbf{w}^\top (X^\top X + \lambda I)\mathbf{w} - 2\mathbf{y}^\top X\mathbf{w} + \|\mathbf{y}\|^2.
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{w}} L = 2(X^\top X + \lambda I)\mathbf{w} - 2X^\top \mathbf{y}.
+\]
+
+This quadratic gradient drives the update in ridge regression.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-12}
+
+\begin{itemize}
+\tightlist
+\item
+  Quadratic forms generalize squaring to higher dimensions.
+\item
+  Gradient is \((A + A^\top)\mathbf{x}\), simplifying to
+  \(2A\mathbf{x}\) if \(A\) is symmetric.
+\item
+  Trace form is useful for differentiating with respect to matrices.
+\item
+  Many ML loss functions (least squares, ridge regression) are
+  quadratic.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-12}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(f(\mathbf{x}) = \mathbf{x}^\top \mathbf{x}\), compute the
+  gradient.
+\item
+  Show that
+  \(\nabla_{\mathbf{x}} (\mathbf{x}^\top A \mathbf{x}) = (A + A^\top)\mathbf{x}\).
+\item
+  If
+  \(f(\mathbf{x}) = \tfrac{1}{2}\mathbf{x}^\top Q \mathbf{x} + \mathbf{b}^\top \mathbf{x}\),
+  find \(\nabla_{\mathbf{x}} f\).
+\item
+  Compute \(\nabla_A (\mathbf{x}^\top A \mathbf{x})\).
+\item
+  Derive the gradient of ridge regression loss \(L(\mathbf{w})\).
+\end{enumerate}
+
+\subsection{4.3 Gradient of Norms}\label{gradient-of-norms}
+
+Norms measure the size of vectors and matrices. Their gradients are
+widely used in machine learning, especially in regularization (L1, L2,
+Frobenius). Understanding these gradients provides the tools to control
+complexity and avoid overfitting.
+
+\subsubsection{\texorpdfstring{Squared \(L^2\)
+Norm}{Squared L\^{}2 Norm}}\label{squared-l2-norm}
+
+For a vector \(\mathbf{x} \in \mathbb{R}^d\):
+
+\[
+f(\mathbf{x}) = \|\mathbf{x}\|_2^2 = \mathbf{x}^\top \mathbf{x}.
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{x}} f = 2\mathbf{x}.
+\]
+
+This is the most common norm gradient in optimization.
+
+\subsubsection{\texorpdfstring{\(L^2\)
+Norm}{L\^{}2 Norm}}\label{l2-norm}
+
+For
+
+\[
+f(\mathbf{x}) = \|\mathbf{x}\|_2 = \sqrt{\mathbf{x}^\top \mathbf{x}},
+\]
+
+gradient:
+
+\[
+\nabla_{\mathbf{x}} f = \frac{\mathbf{x}}{\|\mathbf{x}\|_2}, \quad \mathbf{x} \neq \mathbf{0}.
+\]
+
+At \(\mathbf{x} = \mathbf{0}\), the derivative is undefined, but any
+vector with norm \(\leq 1\) is a subgradient.
+
+\subsubsection{\texorpdfstring{\(L^1\)
+Norm}{L\^{}1 Norm}}\label{l1-norm}
+
+For
+
+\[
+f(\mathbf{x}) = \|\mathbf{x}\|_1 = \sum_i |x_i|,
+\]
+
+the derivative is not unique at zero. The subgradient is:
+
+\[
+\frac{\partial f}{\partial x_i} =
+\begin{cases}
+1 & x_i > 0, \\
+-1 & x_i < 0, \\
+[-1,1] & x_i = 0.
+\end{cases}
+\]
+
+This sparsity-inducing property makes \(L^1\) regularization useful.
+
+\subsubsection{Frobenius Norm}\label{frobenius-norm}
+
+For a matrix \(W \in \mathbb{R}^{m \times n}\):
+
+\[
+f(W) = \|W\|_F^2 = \mathrm{tr}(W^\top W).
+\]
+
+Gradient:
+
+\[
+\nabla_W f = 2W.
+\]
+
+This is directly analogous to the squared \(L^2\) norm for vectors.
+
+\subsubsection{Example in Machine
+Learning}\label{example-in-machine-learning-2}
+
+Neural networks often use weight decay:
+
+\[
+L(W) = L_{\text{data}}(W) + \lambda \|W\|_F^2.
+\]
+
+The regularization term contributes a gradient of \(2\lambda W\),
+shrinking weights towards zero during training.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-13}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradients of norms are simple but powerful tools in optimization.
+\item
+  Squared norms are smooth everywhere and preferred for regularization.
+\item
+  \(L^1\) norm uses subgradients, leading to sparse solutions.
+\item
+  Frobenius norm extends \(L^2\) ideas to matrices.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-13}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute \(\nabla_{\mathbf{x}} \|\mathbf{x}\|_2^2\).
+\item
+  Show that
+  \(\nabla_{\mathbf{x}} \|\mathbf{x}\|_2 = \frac{\mathbf{x}}{\|\mathbf{x}\|_2}\)
+  for \(\mathbf{x} \neq 0\).
+\item
+  For \(f(\mathbf{x}) = \|\mathbf{x}\|_1\), write the subgradient at
+  \(\mathbf{x} = (1, 0, -2)\).
+\item
+  Verify that \(\nabla_W \|W\|_F^2 = 2W\).
+\item
+  Explain why squared norms are more convenient than raw norms in
+  gradient-based optimization.
+\end{enumerate}
+
+\section{Chapter 5. Derivatives with Respect to
+Matrices}\label{chapter-5.-derivatives-with-respect-to-matrices}
+
+\subsection{5.1 Matrix-by-Vector
+Derivatives}\label{matrix-by-vector-derivatives}
+
+Derivatives with respect to matrices appear constantly in machine
+learning. One of the most common cases is a matrix multiplied by a
+vector. Understanding these derivatives is key for layers in neural
+networks and for linear regression.
+
+\subsubsection{Linear Form}\label{linear-form}
+
+Consider
+
+\[
+f(W) = W\mathbf{x},
+\]
+
+where \(W \in \mathbb{R}^{m \times d}\) and
+\(\mathbf{x} \in \mathbb{R}^d\).
+
+\begin{itemize}
+\tightlist
+\item
+  Output: \(\mathbf{y} \in \mathbb{R}^m\).
+\item
+  Jacobian:
+\end{itemize}
+
+\[
+\frac{\partial \mathbf{y}}{\partial W} = \text{a linear operator mapping }\Delta W \mapsto \Delta W \mathbf{x}.
+\]
+
+In practice, when used inside a scalar function, the gradient reduces to
+an outer product.
+
+\subsubsection{Scalar Function of Matrix-Vector
+Product}\label{scalar-function-of-matrix-vector-product}
+
+Let
+
+\[
+f(W) = \mathbf{a}^\top W\mathbf{x},
+\]
+
+with \(\mathbf{a} \in \mathbb{R}^m\).
+
+Gradient with respect to \(W\):
+
+\[
+\nabla_W f = \mathbf{a}\mathbf{x}^\top.
+\]
+
+Shape: \(m \times d\), same as \(W\).
+
+\subsubsection{Quadratic Case}\label{quadratic-case}
+
+If
+
+\[
+f(W) = \|W\mathbf{x} - \mathbf{y}\|^2,
+\]
+
+then
+
+\[
+\nabla_W f = 2(W\mathbf{x} - \mathbf{y})\mathbf{x}^\top.
+\]
+
+This formula appears in linear regression with multiple features.
+
+\subsubsection{Trace Formulation}\label{trace-formulation}
+
+Matrix-vector derivatives are compactly expressed with traces. For
+example,
+
+\[
+\mathbf{a}^\top W\mathbf{x} = \mathrm{tr}(\mathbf{a}^\top W\mathbf{x}) = \mathrm{tr}(W\mathbf{x}\mathbf{a}^\top).
+\]
+
+Differentiating with respect to \(W\) yields:
+
+\[
+\nabla_W f = \mathbf{a}\mathbf{x}^\top.
+\]
+
+\subsubsection{Example in Machine
+Learning}\label{example-in-machine-learning-3}
+
+In a neural network layer:
+
+\[
+\mathbf{h} = W\mathbf{x} + \mathbf{b},
+\]
+
+the gradient of the loss \(L\) with respect to \(W\) is:
+
+\[
+\nabla_W L = \nabla_\mathbf{h} L \cdot \mathbf{x}^\top,
+\]
+
+where \(\nabla_\mathbf{h} L\) is the gradient passed from the next
+layer. This is the backprop rule for fully connected layers.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-14}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradients with respect to matrices keep the same shape as the matrix.
+\item
+  Matrix-by-vector derivatives often reduce to outer products.
+\item
+  Trace notation makes derivatives easier to compute.
+\item
+  These results are the foundation of backpropagation in linear layers.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-14}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(f(W) = \mathbf{b}^\top W\mathbf{x}\), compute \(\nabla_W f\).
+\item
+  Show that
+  \(\nabla_W \|W\mathbf{x}\|^2 = 2W\mathbf{x}\mathbf{x}^\top\).
+\item
+  For \(f(W) = \|W\mathbf{x} - \mathbf{y}\|^2\), derive the gradient
+  step by step.
+\item
+  Express \(\mathbf{a}^\top W\mathbf{x}\) using trace notation and
+  differentiate.
+\item
+  In a neural network, let \(\mathbf{h} = W\mathbf{x} + \mathbf{b}\).
+  Show that backprop gives \(\nabla_W L = \delta \mathbf{x}^\top\),
+  where \(\delta = \nabla_\mathbf{h} L\).
+\end{enumerate}
+
+\subsection{5.2 Derivatives of Trace
+Functions}\label{derivatives-of-trace-functions}
+
+The trace operator simplifies many matrix derivatives. Since the trace
+turns matrices into scalars, it allows us to express gradients in a
+compact, coordinate-free way. Most matrix calculus identities used in
+machine learning are derived through trace tricks.
+
+\subsubsection{Definition}\label{definition}
+
+For \(A \in \mathbb{R}^{n \times n}\),
+
+\[
+\mathrm{tr}(A) = \sum_{i=1}^n A_{ii}.
+\]
+
+Properties:
+
+\begin{itemize}
+\tightlist
+\item
+  Linearity: \(\mathrm{tr}(A + B) = \mathrm{tr}(A) + \mathrm{tr}(B)\).
+\item
+  Cyclic property:
+  \(\mathrm{tr}(ABC) = \mathrm{tr}(BCA) = \mathrm{tr}(CAB)\).
+\item
+  Symmetry: \(\mathrm{tr}(A^\top) = \mathrm{tr}(A)\).
+\end{itemize}
+
+\subsubsection{Basic Derivatives}\label{basic-derivatives}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \(\nabla_X \, \mathrm{tr}(AX) = A^\top\).
+\item
+  \(\nabla_X \, \mathrm{tr}(X^\top A) = A\).
+\item
+  \(\nabla_X \, \mathrm{tr}(X^\top AX) = (A + A^\top)X\).
+\item
+  \(\nabla_X \, \mathrm{tr}(AX^\top BX) = (A + A^\top)XB^\top\).
+\end{enumerate}
+
+These results generalize scalar quadratic forms to matrices.
+
+\subsubsection{Examples}\label{examples}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Quadratic form as trace
+
+  \[
+  f(\mathbf{x}) = \mathbf{x}^\top A \mathbf{x} = \mathrm{tr}(\mathbf{x}^\top A \mathbf{x}) = \mathrm{tr}(A \mathbf{x}\mathbf{x}^\top).
+  \]
+
+  Derivative with respect to \(A\):
+
+  \[
+  \nabla_A f = \mathbf{x}\mathbf{x}^\top.
+  \]
+\item
+  Frobenius norm
+
+  \[
+  f(W) = \|W\|_F^2 = \mathrm{tr}(W^\top W).
+  \]
+
+  Gradient:
+
+  \[
+  \nabla_W f = 2W.
+  \]
+\end{enumerate}
+
+\subsubsection{Why Trace Matters in ML}\label{why-trace-matters-in-ml}
+
+\begin{itemize}
+\tightlist
+\item
+  Compact way to write matrix derivatives.
+\item
+  Appears in covariance matrices, regularizers, and quadratic losses.
+\item
+  Used in proofs of backpropagation identities.
+\end{itemize}
+
+Example: In ridge regression,
+
+\[
+L(W) = \|WX - Y\|_F^2 = \mathrm{tr}((WX - Y)^\top (WX - Y)),
+\]
+
+and differentiating with respect to \(W\) gives:
+
+\[
+\nabla_W L = 2(WXX^\top - YX^\top).
+\]
+
+\subsubsection{Key Takeaways}\label{key-takeaways-15}
+
+\begin{itemize}
+\tightlist
+\item
+  The trace reduces scalar expressions involving matrices to a compact
+  form.
+\item
+  Differentiating trace expressions avoids messy index calculations.
+\item
+  Many ML losses can be expressed and simplified with traces.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-15}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Show that \(\nabla_X \, \mathrm{tr}(AX) = A^\top\).
+\item
+  Verify that \(\nabla_X \, \mathrm{tr}(X^\top AX) = (A + A^\top)X\).
+\item
+  Compute \(\nabla_W \, \mathrm{tr}(BWX)\), where \(B\) and \(X\) are
+  fixed.
+\item
+  Express \(\|WX - Y\|_F^2\) as a trace and compute \(\nabla_W\).
+\item
+  For covariance estimation, \(f(\Sigma) = \mathrm{tr}(\Sigma^{-1}S)\),
+  discuss how the trace derivative appears in optimization.
+\end{enumerate}
+
+\subsection{5.3 Derivatives of
+Determinants}\label{derivatives-of-determinants}
+
+The determinant connects linear algebra with geometry: it measures how
+much a matrix scales volume. In probabilistic machine learning,
+determinants appear in log-likelihoods of multivariate Gaussians and
+variational inference. Knowing how to differentiate them is crucial.
+
+\subsubsection{Determinant Basics}\label{determinant-basics}
+
+For \(A \in \mathbb{R}^{n \times n}\), \(\det(A)\) is a scalar with
+properties:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\det(AB) = \det(A)\det(B)\).
+\item
+  \(\det(A^\top) = \det(A)\).
+\item
+  \(A\) invertible \(\iff \det(A) \neq 0\).
+\end{itemize}
+
+\subsubsection{Derivative of
+Determinant}\label{derivative-of-determinant}
+
+For invertible \(A\):
+
+\[
+\nabla_A \det(A) = \det(A) (A^{-1})^\top.
+\]
+
+Interpretation: the gradient scales with the determinant itself and
+involves the transpose of the inverse.
+
+\subsubsection{Derivative of Log
+Determinant}\label{derivative-of-log-determinant}
+
+The log-determinant appears more often, since it simplifies
+multiplicative structure into additive:
+
+\[
+\nabla_A \log \det(A) = (A^{-1})^\top.
+\]
+
+This is better behaved numerically and analytically.
+
+\subsubsection{Example: Quadratic +
+Log-Det}\label{example-quadratic-log-det}
+
+In Gaussian log-likelihood with covariance \(\Sigma\):
+
+\[
+\ell(\Sigma) = -\tfrac{1}{2} \left[ (\mathbf{x}-\mu)^\top \Sigma^{-1} (\mathbf{x}-\mu) + \log \det(\Sigma) + d \log(2\pi) \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  First term: derivative involves \(\Sigma^{-1}\).
+\item
+  Second term: derivative uses \((\Sigma^{-1})^\top\).
+\end{itemize}
+
+Both rely on determinant calculus.
+
+\subsubsection{Higher-Order Case}\label{higher-order-case}
+
+For \(f(A) = \det(A)^k\):
+
+\[
+\nabla_A f = k \det(A)^k (A^{-1})^\top.
+\]
+
+This generalization is useful in some advanced optimization problems.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-16}
+
+\begin{itemize}
+\tightlist
+\item
+  Determinant derivatives always involve the inverse.
+\item
+  Log-determinant is more stable and widely used in ML.
+\item
+  Appears in Gaussian models, graphical models, and variational
+  inference.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-16}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Show that \(\nabla_A \det(A) = \det(A)(A^{-1})^\top\).
+\item
+  Verify that \(\nabla_A \log \det(A) = (A^{-1})^\top\).
+\item
+  Compute \(\nabla_\Sigma \log \det(\Sigma)\) for a covariance matrix.
+\item
+  For \(f(A) = \det(A)^2\), derive the gradient.
+\item
+  Explain why log-determinants are preferred over determinants in
+  machine learning optimization.
+\end{enumerate}
+
+\subsection{5.4 Matrix Calculus
+Identities}\label{matrix-calculus-identities}
+
+Matrix calculus involves a set of reusable identities that simplify
+complex derivatives. These identities let us avoid re-deriving results
+from scratch and are the backbone of efficient derivations in machine
+learning.
+
+\subsubsection{Linear Identities}\label{linear-identities}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\nabla_{\mathbf{x}} (\mathbf{a}^\top \mathbf{x}) = \mathbf{a}\).
+\item
+  \(\nabla_W (\mathbf{a}^\top W \mathbf{x}) = \mathbf{a}\mathbf{x}^\top\).
+\item
+  \(\nabla_X \, \mathrm{tr}(AX) = A^\top\).
+\item
+  \(\nabla_X \, \mathrm{tr}(X^\top A) = A\).
+\end{enumerate}
+
+\subsubsection{Quadratic Identities}\label{quadratic-identities}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\nabla_{\mathbf{x}} (\mathbf{x}^\top A \mathbf{x}) = (A + A^\top)\mathbf{x}\).
+\item
+  \(\nabla_W \, \mathrm{tr}(W^\top AW) = (A + A^\top)W\).
+\item
+  \(\nabla_X \, \mathrm{tr}(X^\top A X B) = AXB^\top + A^\top X B\).
+\end{enumerate}
+
+\subsubsection{Norm Identities}\label{norm-identities}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\nabla_{\mathbf{x}} \|\mathbf{x}\|_2^2 = 2\mathbf{x}\).
+\item
+  \(\nabla_W \|W\|_F^2 = 2W\).
+\item
+  \(\nabla_{\mathbf{x}} \|\mathbf{x}\|_2 = \tfrac{\mathbf{x}}{\|\mathbf{x}\|_2}, \; \mathbf{x} \neq 0\).
+\end{enumerate}
+
+\subsubsection{Determinant and Log-Det
+Identities}\label{determinant-and-log-det-identities}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\nabla_A \det(A) = \det(A)(A^{-1})^\top\).
+\item
+  \(\nabla_A \log \det(A) = (A^{-1})^\top\).
+\end{enumerate}
+
+\subsubsection{Chain Rule Identities}\label{chain-rule-identities}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  If \(f(\mathbf{x}) = g(h(\mathbf{x}))\), then
+
+  \[
+  \nabla f(\mathbf{x}) = J_h(\mathbf{x})^\top \nabla g(h(\mathbf{x})).
+  \]
+\item
+  For matrix functions:
+
+  \[
+  \nabla_X f(g(X)) = \left(\frac{\partial g}{\partial X}\right)^\top \nabla f.
+  \]
+\end{enumerate}
+
+This is the essence of backpropagation.
+
+\subsubsection{Useful Trace Tricks}\label{useful-trace-tricks}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mathbf{x}^\top A \mathbf{y} = \mathrm{tr}(\mathbf{y}\mathbf{x}^\top A)\).
+\item
+  \(\|X\|_F^2 = \mathrm{tr}(X^\top X)\).
+\item
+  Cyclic property:
+  \(\mathrm{tr}(ABC) = \mathrm{tr}(BCA) = \mathrm{tr}(CAB)\).
+\end{enumerate}
+
+These tricks allow converting expressions into forms that are easier to
+differentiate.
+
+\subsubsection{Example in Machine
+Learning}\label{example-in-machine-learning-4}
+
+For loss function
+
+\[
+L(W) = \|WX - Y\|_F^2,
+\]
+
+we write
+
+\[
+L(W) = \mathrm{tr}((WX - Y)^\top(WX - Y)).
+\]
+
+Differentiate using identities:
+
+\[
+\nabla_W L = 2(WXX^\top - YX^\top).
+\]
+
+This shortcut avoids tedious index-by-index differentiation.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-17}
+
+\begin{itemize}
+\tightlist
+\item
+  A small set of identities covers most ML applications.
+\item
+  Trace tricks simplify derivations and make them elegant.
+\item
+  Chain rule in matrix form underpins backpropagation.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-17}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Show that \(\nabla_X \, \mathrm{tr}(X^\top A X) = (A + A^\top)X\).
+\item
+  Compute \(\nabla_W \|WX - Y\|_F^2\) using trace identities.
+\item
+  Verify that
+  \(\nabla_{\mathbf{x}} (\mathbf{x}^\top A \mathbf{y}) = A\mathbf{y}\).
+\item
+  Derive \(\nabla_X \, \mathrm{tr}(AX B X^\top C)\).
+\item
+  Explain how trace tricks help avoid index-heavy proofs in
+  backpropagation.
+\end{enumerate}
+
+\section{Chapter 6. Jacobian and Hessian
+Structures}\label{chapter-6.-jacobian-and-hessian-structures}
+
+\subsection{6.1 Jacobians in Multivariate
+Functions}\label{jacobians-in-multivariate-functions}
+
+When functions map vectors to vectors, their derivatives are expressed
+as Jacobians. The Jacobian generalizes the gradient and plays a central
+role in multivariate calculus, backpropagation, and transformations in
+probability.
+
+\subsubsection{Definition}\label{definition-1}
+
+For \(\mathbf{f}:\mathbb{R}^d \to \mathbb{R}^m\),
+
+\[
+\mathbf{f}(\mathbf{x}) =
+\begin{bmatrix}
+f_1(\mathbf{x}) \\
+f_2(\mathbf{x}) \\
+\vdots \\
+f_m(\mathbf{x})
+\end{bmatrix},
+\]
+
+the Jacobian is
+
+\[
+J(\mathbf{x}) = \frac{\partial \mathbf{f}}{\partial \mathbf{x}^\top} =
+\begin{bmatrix}
+\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_d} \\
+\vdots & \ddots & \vdots \\
+\frac{\partial f_m}{\partial x_1} & \cdots & \frac{\partial f_m}{\partial x_d}
+\end{bmatrix}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: \(m \times d\).
+\item
+  Row \(i\) = gradient of \(f_i\).
+\end{itemize}
+
+\subsubsection{Gradient as a Special
+Case}\label{gradient-as-a-special-case}
+
+If \(m=1\), the Jacobian reduces to the gradient:
+
+\[
+J(\mathbf{x}) = \nabla_{\mathbf{x}} f(\mathbf{x})^\top.
+\]
+
+Thus, gradients are just Jacobians for scalar-valued functions.
+
+\subsubsection{Linear Functions}\label{linear-functions}
+
+If \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\) with
+\(A \in \mathbb{R}^{m \times d}\):
+
+\[
+J = A.
+\]
+
+The Jacobian of a linear map is the matrix itself.
+
+\subsubsection{Nonlinear Example}\label{nonlinear-example}
+
+Let
+
+\[
+\mathbf{f}(x_1, x_2) =
+\begin{bmatrix}
+x_1^2 + x_2 \\
+\sin(x_1) + e^{x_2}
+\end{bmatrix}.
+\]
+
+Jacobian:
+
+\[
+J =
+\begin{bmatrix}
+2x_1 & 1 \\
+\cos(x_1) & e^{x_2}
+\end{bmatrix}.
+\]
+
+\subsubsection{Chain Rule with
+Jacobians}\label{chain-rule-with-jacobians-1}
+
+If \(\mathbf{y} = \mathbf{f}(\mathbf{x})\),
+\(\mathbf{z} = \mathbf{g}(\mathbf{y})\):
+
+\[
+\frac{\partial \mathbf{z}}{\partial \mathbf{x}^\top}
+= \frac{\partial \mathbf{z}}{\partial \mathbf{y}^\top}
+  \cdot \frac{\partial \mathbf{y}}{\partial \mathbf{x}^\top}.
+\]
+
+This is the matrix version of the chain rule and underlies
+backpropagation.
+
+\subsubsection{Determinant of Jacobian}\label{determinant-of-jacobian}
+
+For transformations in probability, the Jacobian determinant gives how
+volume changes under mapping:
+
+\[
+p_{\mathbf{y}}(\mathbf{y}) = p_{\mathbf{x}}(\mathbf{x}) \, \big|\det J(\mathbf{x})\big|^{-1}.
+\]
+
+This is used in normalizing flows and change of variables.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-18}
+
+\begin{itemize}
+\tightlist
+\item
+  Jacobians generalize gradients to vector functions.
+\item
+  Linear functions have constant Jacobians.
+\item
+  Chain rule with Jacobians is central to backpropagation.
+\item
+  Determinants of Jacobians appear in probability density
+  transformations.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-18}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the Jacobian of
+  \(\mathbf{f}(x_1, x_2) = (x_1 + x_2, x_1x_2)^\top\).
+\item
+  Verify that the Jacobian of \(\mathbf{f}(\mathbf{x}) = A\mathbf{x}\)
+  is \(A\).
+\item
+  Use the chain rule to compute the Jacobian of
+  \(\mathbf{f}(\mathbf{x}) = \sigma(A\mathbf{x})\), where \(\sigma\) is
+  applied elementwise.
+\item
+  Show how the Jacobian determinant appears when transforming a uniform
+  random variable \(U \sim \text{Unif}(0,1)\) via \(Y = g(U)\).
+\item
+  Explain why Jacobian matrices form the foundation of backpropagation
+  in deep learning.
+\end{enumerate}
+
+\subsection{6.2 Hessian Matrices and
+Curvature}\label{hessian-matrices-and-curvature}
+
+While Jacobians describe first-order changes, Hessians capture
+second-order structure --- the curvature of scalar functions with
+respect to vectors. In optimization and machine learning, Hessians
+explain convexity, saddle points, and curvature-aware optimization
+methods.
+
+\subsubsection{Definition}\label{definition-2}
+
+For a scalar function \(f:\mathbb{R}^d \to \mathbb{R}\), the Hessian
+matrix is
+
+\[
+H(f)(\mathbf{x}) =
+\begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_d} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \cdots & \frac{\partial^2 f}{\partial x_2 \partial x_d} \\
+\vdots & \vdots & \ddots & \vdots \\
+\frac{\partial^2 f}{\partial x_d \partial x_1} & \frac{\partial^2 f}{\partial x_d \partial x_2} & \cdots & \frac{\partial^2 f}{\partial x_d^2}
+\end{bmatrix}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: \(d \times d\).
+\item
+  Symmetric if \(f\) is twice continuously differentiable.
+\end{itemize}
+
+\subsubsection{Quadratic Example}\label{quadratic-example}
+
+For \(f(\mathbf{x}) = \tfrac{1}{2} \mathbf{x}^\top Q \mathbf{x}\),
+
+\begin{itemize}
+\tightlist
+\item
+  Gradient: \(\nabla f = Q\mathbf{x}\).
+\item
+  Hessian: \(H = Q\).
+\end{itemize}
+
+If \(Q\) is positive definite, \(f\) is strictly convex.
+
+\subsubsection{Curvature and
+Optimization}\label{curvature-and-optimization}
+
+\begin{itemize}
+\tightlist
+\item
+  Positive definite Hessian: local minimum.
+\item
+  Negative definite Hessian: local maximum.
+\item
+  Indefinite Hessian: saddle point.
+\end{itemize}
+
+In machine learning, saddle points dominate high-dimensional loss
+surfaces.
+
+\subsubsection{Newton's Method}\label{newtons-method}
+
+Second-order methods use Hessians for optimization updates:
+
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - H(f)^{-1} \nabla f(\mathbf{x}_k).
+\]
+
+This converges faster than gradient descent if Hessians are
+well-conditioned, but can be expensive to compute in deep learning.
+
+\subsubsection{Generalization to Matrix
+Variables}\label{generalization-to-matrix-variables}
+
+For \(f:\mathbb{R}^{m \times n} \to \mathbb{R}\), the Hessian becomes a
+4th-order tensor, mapping matrix perturbations to second-order effects.
+In practice, we use Kronecker or block-matrix structures to handle these
+cases.
+
+\subsubsection{Example in Machine
+Learning}\label{example-in-machine-learning-5}
+
+In logistic regression:
+
+\[
+f(\mathbf{w}) = \sum_{i=1}^n \log(1 + e^{-y_i \mathbf{w}^\top \mathbf{x}_i}),
+\]
+
+\begin{itemize}
+\item
+  Gradient:
+
+  \[
+  \nabla f = -\sum_{i=1}^n \frac{y_i \mathbf{x}_i}{1 + e^{y_i \mathbf{w}^\top \mathbf{x}_i}}.
+  \]
+\item
+  Hessian:
+
+  \[
+  H = \sum_{i=1}^n \sigma(z_i)(1 - \sigma(z_i)) \mathbf{x}_i \mathbf{x}_i^\top,
+  \]
+
+  where \(\sigma(z) = \frac{1}{1+e^{-z}}\).
+\end{itemize}
+
+This shows curvature depends on input covariance weighted by prediction
+uncertainty.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-19}
+
+\begin{itemize}
+\tightlist
+\item
+  Hessians capture curvature and generalize second derivatives.
+\item
+  They are central to convexity analysis and Newton's method.
+\item
+  In ML, Hessians are expensive to compute but approximate methods
+  (e.g., Fisher information, Gauss--Newton) are common.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-19}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the Hessian of \(f(\mathbf{x}) = \| \mathbf{x} \|^2\).
+\item
+  For \(f(\mathbf{x}) = x_1^2 + 3x_1x_2 + 2x_2^2\), find the Hessian.
+\item
+  Show that the Hessian of a linear function is zero.
+\item
+  Derive the Hessian for logistic regression loss on a single data
+  point.
+\item
+  Explain why Hessian computation is costly in deep neural networks.
+\end{enumerate}
+
+\subsection{6.3 Block Matrix
+Derivatives}\label{block-matrix-derivatives}
+
+In many machine learning problems, variables are structured as blocks of
+vectors and matrices. Computing derivatives with respect to these blocks
+requires extending gradient and Hessian concepts into block-matrix form.
+
+\subsubsection{Block Partitioning}\label{block-partitioning}
+
+Suppose we partition a vector \(\mathbf{x} \in \mathbb{R}^{d}\) into
+blocks:
+
+\[
+\mathbf{x} = 
+\begin{bmatrix}
+\mathbf{x}_1 \\
+\mathbf{x}_2 \\
+\vdots \\
+\mathbf{x}_k
+\end{bmatrix},
+\]
+
+where each \(\mathbf{x}_i\) may have different dimensions.
+
+The gradient and Hessian naturally split into corresponding blocks:
+
+\begin{itemize}
+\item
+  Gradient:
+
+  \[
+  \nabla_{\mathbf{x}} f =
+  \begin{bmatrix}
+  \nabla_{\mathbf{x}_1} f \\
+  \nabla_{\mathbf{x}_2} f \\
+  \vdots \\
+  \nabla_{\mathbf{x}_k} f
+  \end{bmatrix}.
+  \]
+\item
+  Hessian:
+
+  \[
+  H(f) =
+  \begin{bmatrix}
+  \frac{\partial^2 f}{\partial \mathbf{x}_1 \partial \mathbf{x}_1^\top} & \cdots & \frac{\partial^2 f}{\partial \mathbf{x}_1 \partial \mathbf{x}_k^\top} \\
+  \vdots & \ddots & \vdots \\
+  \frac{\partial^2 f}{\partial \mathbf{x}_k \partial \mathbf{x}_1^\top} & \cdots & \frac{\partial^2 f}{\partial \mathbf{x}_k \partial \mathbf{x}_k^\top}
+  \end{bmatrix}.
+  \]
+\end{itemize}
+
+Each block shows interactions between subsets of variables.
+
+\subsubsection{Example: Quadratic Form}\label{example-quadratic-form}
+
+Let
+
+\[
+f(\mathbf{x}_1, \mathbf{x}_2) = \tfrac{1}{2}\mathbf{x}_1^\top A \mathbf{x}_1 
++ \mathbf{x}_1^\top B \mathbf{x}_2 
++ \tfrac{1}{2}\mathbf{x}_2^\top C \mathbf{x}_2.
+\]
+
+\begin{itemize}
+\item
+  Gradient blocks:
+
+  \[
+  \nabla_{\mathbf{x}_1} f = A \mathbf{x}_1 + B \mathbf{x}_2,
+  \]
+
+  \[
+  \nabla_{\mathbf{x}_2} f = B^\top \mathbf{x}_1 + C \mathbf{x}_2.
+  \]
+\item
+  Hessian block structure:
+
+  \[
+  H(f) =
+  \begin{bmatrix}
+  A & B \\
+  B^\top & C
+  \end{bmatrix}.
+  \]
+\end{itemize}
+
+\subsubsection{Example: Partitioned Parameters in
+ML}\label{example-partitioned-parameters-in-ml}
+
+In multitask learning, model parameters may be split into task-specific
+blocks:
+
+\[
+\theta =
+\begin{bmatrix}
+\theta_{\text{task1}} \\
+\theta_{\text{task2}}
+\end{bmatrix}.
+\]
+
+Gradients and Hessians respect this block structure, making it easier to
+analyze cross-task interactions.
+
+\subsubsection{Block Derivatives with
+Matrices}\label{block-derivatives-with-matrices}
+
+For functions of multiple matrices, e.g.
+
+\[
+f(W, V) = \mathrm{tr}(W^\top A V),
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Gradient w.r.t. \(W\): \(\nabla_W f = A V\).
+\item
+  Gradient w.r.t. \(V\): \(\nabla_V f = A^\top W\).
+\end{itemize}
+
+Together, the block derivative structure shows how changes in \(W\) and
+\(V\) interact.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-20}
+
+\begin{itemize}
+\tightlist
+\item
+  Block derivatives organize gradients and Hessians by variable groups.
+\item
+  Quadratic forms illustrate natural block Hessian structures.
+\item
+  In ML, block derivatives help analyze models with partitioned
+  parameters (e.g., multitask, factorization).
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-20}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Partition \(\mathbf{x} \in \mathbb{R}^4\) into two 2D blocks and
+  compute the Hessian of \(f(\mathbf{x}) = \|\mathbf{x}\|^2\) in block
+  form.
+\item
+  For
+  \(f(\mathbf{x}_1, \mathbf{x}_2) = \mathbf{x}_1^\top \mathbf{x}_2\),
+  compute the block Hessian.
+\item
+  Show that for quadratic functions, block Hessians remain symmetric.
+\item
+  Compute block gradients of \(f(W, V) = \|WV - Y\|_F^2\).
+\item
+  Explain how block matrix derivatives help in distributed or multitask
+  learning.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Part III. Applications in Machine
+Learning}\label{part-iii.-applications-in-machine-learning}
+
+\section{Chapter 7. Optimization and Loss
+Functions}\label{chapter-7.-optimization-and-loss-functions}
+
+\subsection{7.1 Gradients of Mean Squared
+Error}\label{gradients-of-mean-squared-error}
+
+The mean squared error (MSE) is one of the most widely used loss
+functions in regression. It measures how far predictions are from actual
+targets and has simple, elegant gradients.
+
+\subsubsection{Definition}\label{definition-3}
+
+For dataset \(\{(\mathbf{x}_i, y_i)\}_{i=1}^n\) with parameters
+\(\mathbf{w}\):
+
+\[
+L(\mathbf{w}) = \frac{1}{n} \sum_{i=1}^n (y_i - \mathbf{w}^\top \mathbf{x}_i)^2.
+\]
+
+Matrix form:
+
+\[
+L(\mathbf{w}) = \frac{1}{n} \|X\mathbf{w} - \mathbf{y}\|^2,
+\]
+
+where
+
+\begin{itemize}
+\tightlist
+\item
+  \(X \in \mathbb{R}^{n \times d}\) = design matrix (rows are samples),
+\item
+  \(\mathbf{y} \in \mathbb{R}^n\) = target vector.
+\end{itemize}
+
+\subsubsection{Gradient}\label{gradient-1}
+
+Expanding:
+
+\[
+L(\mathbf{w}) = \frac{1}{n} (X\mathbf{w} - \mathbf{y})^\top (X\mathbf{w} - \mathbf{y}).
+\]
+
+Differentiate:
+
+\[
+\nabla_{\mathbf{w}} L = \frac{2}{n} X^\top (X\mathbf{w} - \mathbf{y}).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: \(d \times 1\), same as \(\mathbf{w}\).
+\item
+  Direction: points toward reducing prediction error.
+\end{itemize}
+
+\subsubsection{Hessian}\label{hessian}
+
+\[
+H(L) = \frac{2}{n} X^\top X.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Positive semidefinite (convex).
+\item
+  Positive definite if \(X\) has full column rank.
+\end{itemize}
+
+This ensures MSE has a unique minimum solution.
+
+\subsubsection{Closed-Form Solution}\label{closed-form-solution}
+
+Setting gradient to zero:
+
+\[
+X^\top X \mathbf{w} = X^\top \mathbf{y}.
+\]
+
+Solution:
+
+\[
+\hat{\mathbf{w}} = (X^\top X)^{-1} X^\top \mathbf{y}.
+\]
+
+This is the ordinary least squares estimator.
+
+\subsubsection{Example in ML}\label{example-in-ml}
+
+In regression networks:
+
+\[
+\hat{y}_i = \mathbf{w}^\top \mathbf{x}_i, \quad
+L = \frac{1}{n} \sum (y_i - \hat{y}_i)^2,
+\]
+
+backpropagation uses:
+
+\[
+\nabla_{\mathbf{w}} L = \frac{2}{n} X^\top (X\mathbf{w} - \mathbf{y}).
+\]
+
+This is exactly the same gradient as in classical statistics.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-21}
+
+\begin{itemize}
+\tightlist
+\item
+  MSE loss is convex and differentiable.
+\item
+  Gradient has a simple closed form.
+\item
+  Hessian gives curvature and guarantees convexity.
+\item
+  Linear regression solution can be derived directly from gradients.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-21}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\nabla_{\mathbf{w}} L\) for one sample
+  \(L(\mathbf{w}) = (y - \mathbf{w}^\top \mathbf{x})^2\).
+\item
+  Show that the Hessian of MSE is \(H = \tfrac{2}{n} X^\top X\).
+\item
+  Prove convexity of MSE using Hessian properties.
+\item
+  Verify that setting \(\nabla L = 0\) yields the normal equations.
+\item
+  Explain why the closed-form solution may be unstable if \(X^\top X\)
+  is ill-conditioned, and how regularization helps.
+\end{enumerate}
+
+\subsection{7.2 Gradients of Cross-Entropy
+Loss}\label{gradients-of-cross-entropy-loss}
+
+The cross-entropy loss is fundamental in classification. It measures the
+dissimilarity between predicted probability distributions and true
+labels. Its gradients drive the learning of logistic regression, softmax
+classifiers, and neural networks.
+
+\subsubsection{Binary Cross-Entropy}\label{binary-cross-entropy}
+
+For binary classification, with label \(y \in \{0,1\}\) and predicted
+probability \(\hat{y} = \sigma(z)\), where
+\(\sigma(z) = \frac{1}{1+e^{-z}}\):
+
+\[
+L(y, \hat{y}) = - \left[ y \log \hat{y} + (1-y)\log(1-\hat{y}) \right].
+\]
+
+\paragraph{Gradient with Respect to
+Logit}\label{gradient-with-respect-to-logit}
+
+Since \(\hat{y} = \sigma(z)\):
+
+\[
+\frac{\partial L}{\partial z} = \hat{y} - y.
+\]
+
+This remarkably simple form is why logistic regression is efficient.
+
+\paragraph{Gradient with Respect to
+Weights}\label{gradient-with-respect-to-weights}
+
+If \(z = \mathbf{w}^\top \mathbf{x}\):
+
+\[
+\nabla_{\mathbf{w}} L = (\hat{y} - y)\mathbf{x}.
+\]
+
+\subsubsection{Multi-Class Cross-Entropy with
+Softmax}\label{multi-class-cross-entropy-with-softmax}
+
+For \(K\) classes, softmax probabilities:
+
+\[
+\hat{y}_k = \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}}, \quad k=1,\dots,K,
+\]
+
+with logits \(\mathbf{z} = W\mathbf{x}\).
+
+Cross-entropy loss:
+
+\[
+L(y, \hat{\mathbf{y}}) = -\sum_{k=1}^K y_k \log \hat{y}_k,
+\]
+
+where \(y_k\) is a one-hot encoded label.
+
+\paragraph{Gradient with Respect to
+Logits}\label{gradient-with-respect-to-logits}
+
+\[
+\frac{\partial L}{\partial z_k} = \hat{y}_k - y_k.
+\]
+
+\paragraph{Gradient with Respect to
+Weights}\label{gradient-with-respect-to-weights-1}
+
+If \(\mathbf{z} = W\mathbf{x}\):
+
+\[
+\nabla_W L = (\hat{\mathbf{y}} - \mathbf{y}) \mathbf{x}^\top.
+\]
+
+This is the matrix form of the update used in softmax classifiers.
+
+\subsubsection{Example in ML}\label{example-in-ml-1}
+
+In a neural network with softmax output:
+
+\begin{itemize}
+\item
+  Forward pass: logits → softmax → probabilities → cross-entropy.
+\item
+  Backward pass:
+
+  \[
+  \delta = \hat{\mathbf{y}} - \mathbf{y},
+  \]
+
+  propagated to the previous layer.
+\end{itemize}
+
+This is the core of training classifiers in deep learning.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-22}
+
+\begin{itemize}
+\tightlist
+\item
+  Cross-entropy measures mismatch between predicted and true
+  distributions.
+\item
+  Gradients simplify to prediction minus label: \(\hat{y} - y\).
+\item
+  In multi-class cases, the gradient is vectorized as
+  \(\hat{\mathbf{y}} - \mathbf{y}\).
+\item
+  This efficiency makes cross-entropy the dominant classification loss.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-22}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\frac{\partial L}{\partial z}\) for binary cross-entropy step
+  by step.
+\item
+  Show that \(\nabla_{\mathbf{w}} L = (\hat{y} - y)\mathbf{x}\) in
+  logistic regression.
+\item
+  Compute the gradient of the multi-class cross-entropy with respect to
+  logits.
+\item
+  Verify that
+  \(\nabla_W L = (\hat{\mathbf{y}} - \mathbf{y})\mathbf{x}^\top\).
+\item
+  Explain why the form \(\hat{y} - y\) is advantageous for
+  backpropagation.
+\end{enumerate}
+
+\subsection{7.3 Regularization Terms (L1, L2,
+etc.)}\label{regularization-terms-l1-l2-etc.}
+
+Regularization prevents overfitting by penalizing large weights. The
+most common penalties are based on vector and matrix norms. Their
+gradients are simple, but their effects on optimization are profound.
+
+\subsubsection{L2 Regularization (Ridge, Weight
+Decay)}\label{l2-regularization-ridge-weight-decay}
+
+Penalty:
+
+\[
+R(\mathbf{w}) = \lambda \|\mathbf{w}\|_2^2 = \lambda \mathbf{w}^\top \mathbf{w}.
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{w}} R = 2\lambda \mathbf{w}.
+\]
+
+Effect: shrinks all weights proportionally; does not promote sparsity.
+
+In neural networks, weight decay implements this gradient update.
+
+\subsubsection{L1 Regularization (Lasso)}\label{l1-regularization-lasso}
+
+Penalty:
+
+\[
+R(\mathbf{w}) = \lambda \|\mathbf{w}\|_1 = \lambda \sum_i |w_i|.
+\]
+
+Subgradient:
+
+\[
+\frac{\partial R}{\partial w_i} =
+\begin{cases}
+\lambda & w_i > 0, \\
+-\lambda & w_i < 0, \\
+[-\lambda, \lambda] & w_i = 0.
+\end{cases}
+\]
+
+Effect: drives some weights exactly to zero, promoting sparsity.
+
+\subsubsection{Elastic Net}\label{elastic-net}
+
+Combines L1 and L2:
+
+\[
+R(\mathbf{w}) = \lambda_1 \|\mathbf{w}\|_1 + \lambda_2 \|\mathbf{w}\|_2^2.
+\]
+
+Gradient (subgradient form):
+
+\[
+\nabla_{\mathbf{w}} R = \lambda_1 \,\mathrm{sign}(\mathbf{w}) + 2\lambda_2 \mathbf{w}.
+\]
+
+Effect: balances sparsity and smooth shrinkage.
+
+\subsubsection{Matrix Regularization}\label{matrix-regularization}
+
+For weight matrices \(W\):
+
+\begin{itemize}
+\item
+  Frobenius norm:
+
+  \[
+  R(W) = \lambda \|W\|_F^2, \quad \nabla_W R = 2\lambda W.
+  \]
+\item
+  Nuclear norm (sum of singular values): encourages low-rank solutions.
+  Gradient is subgradient of SVD-based form.
+\end{itemize}
+
+\subsubsection{Example in ML}\label{example-in-ml-2}
+
+In linear regression with regularization:
+
+\[
+L(\mathbf{w}) = \|X\mathbf{w} - \mathbf{y}\|^2 + \lambda \|\mathbf{w}\|_2^2,
+\]
+
+gradient:
+
+\[
+\nabla_{\mathbf{w}} L = 2X^\top (X\mathbf{w} - \mathbf{y}) + 2\lambda \mathbf{w}.
+\]
+
+This is the ridge regression update rule.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-23}
+
+\begin{itemize}
+\tightlist
+\item
+  L2: smooth shrinkage, keeps all weights small.
+\item
+  L1: sparsity, some weights driven to zero.
+\item
+  Elastic Net: combines benefits of L1 and L2.
+\item
+  Frobenius and nuclear norms extend regularization to matrices.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-23}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute the gradient of
+  \(R(\mathbf{w}) = \lambda \|\mathbf{w}\|_2^2\).
+\item
+  Write the subgradient of \(R(\mathbf{w}) = \lambda \|\mathbf{w}\|_1\)
+  at \(\mathbf{w} = (1, 0, -2)\).
+\item
+  Derive the gradient of ridge regression loss.
+\item
+  Explain why L1 regularization induces sparsity while L2 does not.
+\item
+  Show that \(\|W\|_F^2 = \mathrm{tr}(W^\top W)\) and differentiate.
+\end{enumerate}
+
+\section{Chapter 8. Logistic Regression and
+Softmax}\label{chapter-8.-logistic-regression-and-softmax}
+
+\subsection{8.1 Gradient of the Sigmoid
+Function}\label{gradient-of-the-sigmoid-function}
+
+The sigmoid (or logistic) function is the foundation of logistic
+regression and appears in neural networks. Its derivative has a
+particularly simple and elegant form that makes it ideal for
+backpropagation.
+
+\subsubsection{Definition}\label{definition-4}
+
+\[
+\sigma(z) = \frac{1}{1 + e^{-z}}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Range: \((0,1)\).
+\item
+  Shape: S-curve.
+\item
+  Interpretation: probability-like output.
+\end{itemize}
+
+\subsubsection{Derivative with Respect to
+Input}\label{derivative-with-respect-to-input}
+
+\[
+\frac{d}{dz} \sigma(z) = \sigma(z)(1 - \sigma(z)).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Simple polynomial form.
+\item
+  Maximum derivative = \(0.25\) at \(z=0\).
+\item
+  Derivative vanishes for large \(|z|\) (saturation).
+\end{itemize}
+
+\subsubsection{Gradient with Respect to
+Parameters}\label{gradient-with-respect-to-parameters}
+
+If \(z = \mathbf{w}^\top \mathbf{x} + b\):
+
+\[
+\nabla_{\mathbf{w}} \sigma(z) = \sigma(z)(1 - \sigma(z)) \, \mathbf{x}.
+\]
+
+\[
+\frac{\partial \sigma(z)}{\partial b} = \sigma(z)(1 - \sigma(z)).
+\]
+
+\subsubsection{Example: Logistic
+Regression}\label{example-logistic-regression}
+
+Prediction:
+
+\[
+\hat{y} = \sigma(\mathbf{w}^\top \mathbf{x}).
+\]
+
+Cross-entropy loss gradient w.r.t. \(\mathbf{w}\):
+
+\[
+\nabla_{\mathbf{w}} L = (\hat{y} - y)\mathbf{x}.
+\]
+
+This combines the sigmoid derivative with the loss derivative.
+
+\subsubsection{Example: Backpropagation}\label{example-backpropagation}
+
+For hidden units:
+
+\[
+h = \sigma(z), \quad z = W\mathbf{x} + b.
+\]
+
+Error term:
+
+\[
+\delta = \nabla_h L \cdot \sigma(z)(1 - \sigma(z)).
+\]
+
+This is how gradients flow backward through sigmoid activations.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-24}
+
+\begin{itemize}
+\tightlist
+\item
+  Sigmoid derivative simplifies to \(\sigma(z)(1-\sigma(z))\).
+\item
+  Efficient to compute since it reuses the forward pass output.
+\item
+  Sigmoid saturates at extremes, causing vanishing gradients.
+\item
+  Still widely used in probabilistic models and binary classification.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-24}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\frac{d}{dz} \sigma(z)\) step by step.
+\item
+  Show that the derivative is maximized at \(z=0\).
+\item
+  For \(z = \mathbf{w}^\top \mathbf{x}\), compute
+  \(\nabla_{\mathbf{w}} \sigma(z)\).
+\item
+  In logistic regression, combine the sigmoid derivative with
+  cross-entropy to derive
+  \(\nabla_{\mathbf{w}} L = (\hat{y} - y)\mathbf{x}\).
+\item
+  Explain why sigmoid activation can cause vanishing gradients in deep
+  networks.
+\end{enumerate}
+
+\subsection{8.2 Gradient of the Softmax}\label{gradient-of-the-softmax}
+
+The softmax function converts logits into probabilities over multiple
+classes. It is central to multi-class classification and attention
+mechanisms. Its derivatives form the basis of backpropagation for
+categorical outputs.
+
+\subsubsection{Definition}\label{definition-5}
+
+For logits \(\mathbf{z} \in \mathbb{R}^K\),
+
+\[
+\hat{y}_i = \text{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^K e^{z_j}}, \quad i=1,\dots,K.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Output: probability distribution over \(K\) classes.
+\item
+  Sum-to-one property: \(\sum_i \hat{y}_i = 1\).
+\end{itemize}
+
+\subsubsection{Derivative with Respect to
+Logits}\label{derivative-with-respect-to-logits}
+
+For \(i, k \in \{1,\dots,K\}\):
+
+\[
+\frac{\partial \hat{y}_i}{\partial z_k} = 
+\hat{y}_i (\delta_{ik} - \hat{y}_k),
+\]
+
+where \(\delta_{ik}\) is the Kronecker delta.
+
+This shows that the Jacobian of softmax is:
+
+\[
+J = \text{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top.
+\]
+
+\subsubsection{Gradient with Respect to
+Weights}\label{gradient-with-respect-to-weights-2}
+
+If \(\mathbf{z} = W\mathbf{x}\), with \(W \in \mathbb{R}^{K \times d}\),
+
+\[
+\nabla_W \hat{\mathbf{y}} = 
+\left( \text{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top \right) \mathbf{x}^\top.
+\]
+
+This Jacobian--vector product form is what's used in practice during
+backpropagation.
+
+\subsubsection{Example: Cross-Entropy with
+Softmax}\label{example-cross-entropy-with-softmax}
+
+For one-hot label \(\mathbf{y}\):
+
+\[
+L = -\sum_{i=1}^K y_i \log \hat{y}_i.
+\]
+
+Gradient with respect to logits:
+
+\[
+\nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}.
+\]
+
+This elegant result arises from the softmax derivative structure.
+
+\subsubsection{Example in ML}\label{example-in-ml-3}
+
+In a classifier:
+
+\begin{itemize}
+\item
+  Forward: logits → softmax → probabilities.
+\item
+  Loss: cross-entropy.
+\item
+  Backward:
+
+  \[
+  \delta = \hat{\mathbf{y}} - \mathbf{y},
+  \]
+
+  passed to previous layers.
+\end{itemize}
+
+This is the standard recipe for training multi-class models.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-25}
+
+\begin{itemize}
+\tightlist
+\item
+  Softmax Jacobian:
+  \(J = \text{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top\).
+\item
+  Combined with cross-entropy, gradient simplifies to
+  \(\hat{\mathbf{y}} - \mathbf{y}\).
+\item
+  This efficiency makes softmax + cross-entropy the standard in
+  classification.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-25}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive
+  \(\frac{\partial \hat{y}_i}{\partial z_k} = \hat{y}_i(\delta_{ik} - \hat{y}_k)\).
+\item
+  Write the Jacobian matrix of softmax explicitly for \(K=3\).
+\item
+  Show that rows of the Jacobian sum to zero.
+\item
+  Derive \(\nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}\) for
+  cross-entropy loss.
+\item
+  Explain why combining softmax with cross-entropy simplifies gradients
+  in backpropagation.
+\end{enumerate}
+
+\subsection{8.2 Gradient of the
+Softmax}\label{gradient-of-the-softmax-1}
+
+The softmax function converts logits into probabilities over multiple
+classes. It is central to multi-class classification and attention
+mechanisms. Its derivatives form the basis of backpropagation for
+categorical outputs.
+
+\subsubsection{Definition}\label{definition-6}
+
+For logits \(\mathbf{z} \in \mathbb{R}^K\),
+
+\[
+\hat{y}_i = \text{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^K e^{z_j}}, \quad i=1,\dots,K.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Output: probability distribution over \(K\) classes.
+\item
+  Sum-to-one property: \(\sum_i \hat{y}_i = 1\).
+\end{itemize}
+
+\subsubsection{Derivative with Respect to
+Logits}\label{derivative-with-respect-to-logits-1}
+
+For \(i, k \in \{1,\dots,K\}\):
+
+\[
+\frac{\partial \hat{y}_i}{\partial z_k} = 
+\hat{y}_i (\delta_{ik} - \hat{y}_k),
+\]
+
+where \(\delta_{ik}\) is the Kronecker delta.
+
+This shows that the Jacobian of softmax is:
+
+\[
+J = \text{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top.
+\]
+
+\subsubsection{Gradient with Respect to
+Weights}\label{gradient-with-respect-to-weights-3}
+
+If \(\mathbf{z} = W\mathbf{x}\), with \(W \in \mathbb{R}^{K \times d}\),
+
+\[
+\nabla_W \hat{\mathbf{y}} = 
+\left( \text{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top \right) \mathbf{x}^\top.
+\]
+
+This Jacobian--vector product form is what's used in practice during
+backpropagation.
+
+\subsubsection{Example: Cross-Entropy with
+Softmax}\label{example-cross-entropy-with-softmax-1}
+
+For one-hot label \(\mathbf{y}\):
+
+\[
+L = -\sum_{i=1}^K y_i \log \hat{y}_i.
+\]
+
+Gradient with respect to logits:
+
+\[
+\nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}.
+\]
+
+This elegant result arises from the softmax derivative structure.
+
+\subsubsection{Example in ML}\label{example-in-ml-4}
+
+In a classifier:
+
+\begin{itemize}
+\item
+  Forward: logits → softmax → probabilities.
+\item
+  Loss: cross-entropy.
+\item
+  Backward:
+
+  \[
+  \delta = \hat{\mathbf{y}} - \mathbf{y},
+  \]
+
+  passed to previous layers.
+\end{itemize}
+
+This is the standard recipe for training multi-class models.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-26}
+
+\begin{itemize}
+\tightlist
+\item
+  Softmax Jacobian:
+  \(J = \text{diag}(\hat{\mathbf{y}}) - \hat{\mathbf{y}}\hat{\mathbf{y}}^\top\).
+\item
+  Combined with cross-entropy, gradient simplifies to
+  \(\hat{\mathbf{y}} - \mathbf{y}\).
+\item
+  This efficiency makes softmax + cross-entropy the standard in
+  classification.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-26}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive
+  \(\frac{\partial \hat{y}_i}{\partial z_k} = \hat{y}_i(\delta_{ik} - \hat{y}_k)\).
+\item
+  Write the Jacobian matrix of softmax explicitly for \(K=3\).
+\item
+  Show that rows of the Jacobian sum to zero.
+\item
+  Derive \(\nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}\) for
+  cross-entropy loss.
+\item
+  Explain why combining softmax with cross-entropy simplifies gradients
+  in backpropagation.
+\end{enumerate}
+
+\subsection{8.3 Derivatives of
+Log-Likelihood}\label{derivatives-of-log-likelihood}
+
+The log-likelihood measures how well a model explains observed data. In
+machine learning, maximizing log-likelihood is equivalent to minimizing
+cross-entropy for probabilistic models. Its gradients form the
+foundation of maximum likelihood estimation (MLE).
+
+\subsubsection{General Form}\label{general-form}
+
+Given dataset \(\{x_i\}_{i=1}^n\) and parameters \(\theta\), the
+log-likelihood is
+
+\[
+\ell(\theta) = \sum_{i=1}^n \log p(x_i \mid \theta).
+\]
+
+Gradient:
+
+\[
+\nabla_\theta \ell(\theta) = \sum_{i=1}^n \nabla_\theta \log p(x_i \mid \theta).
+\]
+
+This is called the score function.
+
+\subsubsection{Logistic Regression
+Example}\label{logistic-regression-example}
+
+For binary classification with features \(\mathbf{x}_i\), label
+\(y_i \in \{0,1\}\):
+
+\[
+p(y_i \mid \mathbf{x}_i, \mathbf{w}) = \sigma(\mathbf{w}^\top \mathbf{x}_i)^{y_i} (1 - \sigma(\mathbf{w}^\top \mathbf{x}_i))^{1-y_i}.
+\]
+
+Log-likelihood:
+
+\[
+\ell(\mathbf{w}) = \sum_{i=1}^n \left[ y_i \log \sigma(\mathbf{w}^\top \mathbf{x}_i) + (1-y_i)\log(1-\sigma(\mathbf{w}^\top \mathbf{x}_i)) \right].
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{w}} \ell(\mathbf{w}) = \sum_{i=1}^n (y_i - \sigma(\mathbf{w}^\top \mathbf{x}_i)) \mathbf{x}_i.
+\]
+
+This is the logistic regression update rule.
+
+\subsubsection{Softmax Classifier
+Example}\label{softmax-classifier-example}
+
+For multi-class classification with one-hot label \(\mathbf{y}_i\):
+
+\[
+p(\mathbf{y}_i \mid \mathbf{x}_i, W) = \prod_{k=1}^K \hat{y}_{ik}^{y_{ik}}, \quad 
+\hat{\mathbf{y}}_i = \text{softmax}(W\mathbf{x}_i).
+\]
+
+Log-likelihood:
+
+\[
+\ell(W) = \sum_{i=1}^n \sum_{k=1}^K y_{ik} \log \hat{y}_{ik}.
+\]
+
+Gradient:
+
+\[
+\nabla_W \ell(W) = \sum_{i=1}^n (\mathbf{y}_i - \hat{\mathbf{y}}_i) \mathbf{x}_i^\top.
+\]
+
+\subsubsection{Connection to KL
+Divergence}\label{connection-to-kl-divergence}
+
+Maximizing log-likelihood is equivalent to minimizing cross-entropy
+between empirical distribution \(p\) and model distribution
+\(q_\theta\):
+
+\[
+\ell(\theta) = -n \cdot H(p, q_\theta).
+\]
+
+Thus, likelihood gradients underpin the training of nearly all
+probabilistic models.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-27}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradients of log-likelihood = score function.
+\item
+  Logistic regression gradient: \((y - \hat{y})\mathbf{x}\).
+\item
+  Softmax log-likelihood gradient:
+  \((\mathbf{y} - \hat{\mathbf{y}})\mathbf{x}^\top\).
+\item
+  Equivalent to minimizing cross-entropy or KL divergence.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-27}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive the gradient of the binary log-likelihood step by step.
+\item
+  Show that logistic regression gradient simplifies to
+  \(\sum (y_i - \hat{y}_i)\mathbf{x}_i\).
+\item
+  Compute the gradient of the multi-class log-likelihood with respect to
+  logits.
+\item
+  Explain why maximizing log-likelihood is equivalent to minimizing
+  cross-entropy.
+\item
+  Discuss how log-likelihood gradients extend to probabilistic graphical
+  models.
+\end{enumerate}
+
+\section{Chapter 9. Neural Networks and
+Backpropagation}\label{chapter-9.-neural-networks-and-backpropagation}
+
+\subsection{9.1 Forward and Backward
+Passes}\label{forward-and-backward-passes}
+
+Neural networks are trained by alternating between forward passes
+(computing predictions) and backward passes (computing gradients).
+Matrix calculus provides the rules that make this efficient and
+scalable.
+
+\subsubsection{Forward Pass}\label{forward-pass}
+
+Given input \(\mathbf{x}\), weights \(W\), biases \(\mathbf{b}\), and
+activation \(\phi\):
+
+\[
+\mathbf{h} = \phi(W\mathbf{x} + \mathbf{b}).
+\]
+
+For multi-layer networks:
+
+\[
+\mathbf{h}^{(l)} = \phi(W^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}).
+\]
+
+Final prediction:
+
+\[
+\hat{\mathbf{y}} = f(\mathbf{h}^{(L)}),
+\]
+
+where \(f\) is often softmax or sigmoid.
+
+\subsubsection{Backward Pass
+(Backpropagation)}\label{backward-pass-backpropagation}
+
+Goal: compute gradients of loss \(L\) with respect to all parameters.
+
+\paragraph{Step 1: Error at Output}\label{step-1-error-at-output}
+
+\[
+\delta^{(L)} = \nabla_{\mathbf{z}^{(L)}} L,
+\]
+
+where
+\(\mathbf{z}^{(L)} = W^{(L)} \mathbf{h}^{(L-1)} + \mathbf{b}^{(L)}\).
+
+\paragraph{Step 2: Propagate Backward}\label{step-2-propagate-backward}
+
+For hidden layer \(l\):
+
+\[
+\delta^{(l)} = \left((W^{(l+1)})^\top \delta^{(l+1)}\right) \odot \phi'(\mathbf{z}^{(l)}),
+\]
+
+where \(\odot\) is elementwise multiplication.
+
+\paragraph{Step 3: Compute Gradients}\label{step-3-compute-gradients}
+
+\begin{itemize}
+\item
+  With respect to weights:
+
+  \[
+  \nabla_{W^{(l)}} L = \delta^{(l)} (\mathbf{h}^{(l-1)})^\top.
+  \]
+\item
+  With respect to biases:
+
+  \[
+  \nabla_{\mathbf{b}^{(l)}} L = \delta^{(l)}.
+  \]
+\end{itemize}
+
+\subsubsection{Example: Two-Layer
+Network}\label{example-two-layer-network}
+
+Input \(\mathbf{x}\), hidden layer \(h = \sigma(W^{(1)}\mathbf{x})\),
+output \(\hat{y} = \text{softmax}(W^{(2)}h)\).
+
+\begin{itemize}
+\item
+  Forward: compute logits and softmax.
+\item
+  Backward:
+
+  \[
+  \delta^{(2)} = \hat{y} - y,
+  \]
+
+  \[
+  \nabla_{W^{(2)}} L = \delta^{(2)} h^\top,
+  \]
+
+  \[
+  \delta^{(1)} = (W^{(2)})^\top \delta^{(2)} \odot \sigma'(W^{(1)}\mathbf{x}),
+  \]
+
+  \[
+  \nabla_{W^{(1)}} L = \delta^{(1)} \mathbf{x}^\top.
+  \]
+\end{itemize}
+
+\subsubsection{Computational Graph
+Perspective}\label{computational-graph-perspective}
+
+\begin{itemize}
+\tightlist
+\item
+  Each operation is a node.
+\item
+  Forward pass: compute values.
+\item
+  Backward pass: apply chain rule in reverse.
+\end{itemize}
+
+This forms the basis of automatic differentiation in ML libraries.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-28}
+
+\begin{itemize}
+\tightlist
+\item
+  Forward pass computes predictions; backward pass computes gradients.
+\item
+  Gradients flow backward using the chain rule and Jacobians.
+\item
+  Weight gradients are outer products of error signals and activations.
+\item
+  Backprop is just structured application of matrix calculus.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-28}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive the backward pass for a single linear layer with MSE loss.
+\item
+  Show that
+  \(\nabla_{W^{(l)}} L = \delta^{(l)} (\mathbf{h}^{(l-1)})^\top\).
+\item
+  Compute gradients for a two-layer sigmoid network.
+\item
+  Draw the computational graph for \(\hat{y} = \sigma(Wx)\) and label
+  forward and backward values.
+\item
+  Explain why outer products naturally appear in weight gradients.
+\end{enumerate}
+
+\subsection{9.2 Chain Rule in Matrix
+Calculus}\label{chain-rule-in-matrix-calculus}
+
+The chain rule is the backbone of backpropagation. It explains how
+derivatives of composite functions are computed by combining local
+derivatives. Matrix calculus provides the framework to apply it
+systematically in neural networks.
+
+\subsubsection{Scalar Chain Rule}\label{scalar-chain-rule}
+
+For \(f(g(x))\):
+
+\[
+\frac{df}{dx} = \frac{df}{dg} \cdot \frac{dg}{dx}.
+\]
+
+\subsubsection{Vector Chain Rule}\label{vector-chain-rule}
+
+If \(\mathbf{y} = g(\mathbf{x}) \in \mathbb{R}^m\) and
+\(\mathbf{z} = f(\mathbf{y}) \in \mathbb{R}^p\):
+
+\[
+\frac{\partial \mathbf{z}}{\partial \mathbf{x}^\top}
+= \frac{\partial \mathbf{z}}{\partial \mathbf{y}^\top} \cdot \frac{\partial \mathbf{y}}{\partial \mathbf{x}^\top}.
+\]
+
+Here each term is a Jacobian matrix.
+
+\subsubsection{Matrix Chain Rule}\label{matrix-chain-rule}
+
+For scalar functions of matrices:
+
+\[
+f(X) = g(h(X)),
+\]
+
+the gradient follows:
+
+\[
+\nabla_X f = \left( \frac{\partial h}{\partial X} \right)^\top \nabla_{h} g.
+\]
+
+This expresses backpropagation as Jacobian--vector products.
+
+\subsubsection{Example 1: Linear Layer}\label{example-1-linear-layer}
+
+\[
+z = W\mathbf{x}, \quad \hat{y} = \sigma(z).
+\]
+
+\begin{itemize}
+\item
+  Local derivatives:
+
+  \[
+  \frac{\partial z}{\partial W} = \mathbf{x}^\top, \quad
+  \frac{\partial \hat{y}}{\partial z} = \sigma(z)(1-\sigma(z)).
+  \]
+\item
+  Combined:
+
+  \[
+  \nabla_W \hat{y} = \sigma(z)(1-\sigma(z)) \, \mathbf{x}^\top.
+  \]
+\end{itemize}
+
+\subsubsection{Example 2: Softmax +
+Cross-Entropy}\label{example-2-softmax-cross-entropy}
+
+Loss:
+
+\[
+L = -\sum_{k=1}^K y_k \log \hat{y}_k, 
+\quad \hat{\mathbf{y}} = \text{softmax}(W\mathbf{x}).
+\]
+
+Gradient w.r.t. logits:
+
+\[
+\nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}.
+\]
+
+Gradient w.r.t. weights:
+
+\[
+\nabla_W L = (\hat{\mathbf{y}} - \mathbf{y}) \mathbf{x}^\top.
+\]
+
+This is the chain rule in action.
+
+\subsubsection{Computational Graph View}\label{computational-graph-view}
+
+\begin{itemize}
+\tightlist
+\item
+  Each node stores a value in the forward pass.
+\item
+  In the backward pass, each node receives gradient contributions from
+  its children:
+\end{itemize}
+
+\[
+\frac{\partial L}{\partial x} = \sum_j \frac{\partial L}{\partial y_j} \frac{\partial y_j}{\partial x}.
+\]
+
+This is reverse-mode automatic differentiation.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-29}
+
+\begin{itemize}
+\tightlist
+\item
+  Chain rule generalizes naturally from scalars to matrices.
+\item
+  Backprop = repeated application of chain rule in reverse.
+\item
+  Jacobian--vector products make chain rule efficient in high
+  dimensions.
+\item
+  Softmax + cross-entropy is a canonical example of matrix chain rule.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-29}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive the gradient of \(\hat{y} = \sigma(Wx)\) with respect to \(W\).
+\item
+  Show how \(\nabla_W L = (\hat{\mathbf{y}} - \mathbf{y})x^\top\)
+  follows from chain rule.
+\item
+  Write out the computational graph for a two-layer network and apply
+  chain rule.
+\item
+  Prove that reverse-mode differentiation is efficient when outputs are
+  scalars.
+\item
+  Explain why Jacobian--vector products are central to deep learning
+  frameworks.
+\end{enumerate}
+
+\subsection{9.3 Gradients for Fully Connected
+Layers}\label{gradients-for-fully-connected-layers}
+
+Fully connected (dense) layers are the fundamental building blocks of
+neural networks. Their gradients can be derived neatly using matrix
+calculus, and these formulas are the workhorses of backpropagation.
+
+\subsubsection{Forward Pass}\label{forward-pass-1}
+
+For input \(\mathbf{x} \in \mathbb{R}^d\):
+
+\[
+\mathbf{h} = W\mathbf{x} + \mathbf{b},
+\]
+
+where
+
+\begin{itemize}
+\tightlist
+\item
+  \(W \in \mathbb{R}^{m \times d}\): weight matrix,
+\item
+  \(\mathbf{b} \in \mathbb{R}^m\): bias vector,
+\item
+  \(\mathbf{h} \in \mathbb{R}^m\): pre-activation output.
+\end{itemize}
+
+If followed by activation \(\phi\):
+
+\[
+\mathbf{z} = \phi(\mathbf{h}).
+\]
+
+\subsubsection{Backward Pass}\label{backward-pass}
+
+Suppose we have the gradient of loss \(L\) with respect to output
+\(\mathbf{h}\):
+
+\[
+\delta = \nabla_{\mathbf{h}} L.
+\]
+
+\paragraph{Gradient w.r.t. Weights}\label{gradient-w.r.t.-weights}
+
+\[
+\nabla_W L = \delta \mathbf{x}^\top.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: same as \(W\) (\(m \times d\)).
+\item
+  Outer product of error vector \(\delta\) and input \(\mathbf{x}\).
+\end{itemize}
+
+\paragraph{Gradient w.r.t. Bias}\label{gradient-w.r.t.-bias}
+
+\[
+\nabla_{\mathbf{b}} L = \delta.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Shape: \(m \times 1\).
+\item
+  Error signal accumulates directly into bias updates.
+\end{itemize}
+
+\paragraph{Gradient w.r.t. Input}\label{gradient-w.r.t.-input}
+
+\[
+\nabla_{\mathbf{x}} L = W^\top \delta.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Used to propagate gradients backward to earlier layers.
+\end{itemize}
+
+\subsubsection{Batch Form}\label{batch-form}
+
+For minibatch \(X \in \mathbb{R}^{d \times n}\) with outputs
+\(H = WX + \mathbf{b}\mathbf{1}^\top\):
+
+\begin{itemize}
+\item
+  Gradients:
+
+  \[
+  \nabla_W L = \delta X^\top, \quad 
+  \nabla_{\mathbf{b}} L = \delta \mathbf{1},
+  \]
+
+  where \(\delta \in \mathbb{R}^{m \times n}\) contains error signals
+  for all samples.
+\end{itemize}
+
+\subsubsection{Example in ML}\label{example-in-ml-5}
+
+In a two-layer network:
+
+\[
+\hat{y} = W^{(2)} \phi(W^{(1)}x + b^{(1)}) + b^{(2)},
+\]
+
+the fully connected layer gradients are:
+
+\[
+\nabla_{W^{(2)}} L = \delta^{(2)} (h^{(1)})^\top,
+\]
+
+\[
+\nabla_{W^{(1)}} L = \delta^{(1)} x^\top,
+\]
+
+with error signals computed recursively by chain rule.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-30}
+
+\begin{itemize}
+\tightlist
+\item
+  Fully connected gradients are outer products of error and input.
+\item
+  Bias gradients are just the error terms.
+\item
+  Input gradients propagate errors backward through the network.
+\item
+  Batch formulas enable efficient GPU implementations.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-30}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\nabla_W L = \delta x^\top\) starting from \(h = Wx + b\).
+\item
+  Show that \(\nabla_x L = W^\top \delta\).
+\item
+  Extend the derivation to minibatch form with
+  \(X \in \mathbb{R}^{d \times n}\).
+\item
+  Compute gradients for a two-layer network with ReLU activation.
+\item
+  Explain why the outer product structure is efficient for
+  implementation.
+\end{enumerate}
+
+\subsection{9.4 Gradients for Activation
+Functions}\label{gradients-for-activation-functions}
+
+Activation functions introduce nonlinearity into neural networks. Their
+gradients determine how signals flow backward during training. Each
+activation has unique derivative properties that affect optimization.
+
+\subsubsection{General Rule}\label{general-rule}
+
+If \(\mathbf{z} = \phi(\mathbf{h})\) elementwise, and
+\(\delta = \nabla_{\mathbf{z}} L\), then
+
+\[
+\nabla_{\mathbf{h}} L = \delta \odot \phi'(\mathbf{h}),
+\]
+
+where \(\odot\) denotes elementwise multiplication.
+
+Thus, activations act as gates that scale gradient flow.
+
+\subsubsection{Sigmoid}\label{sigmoid}
+
+\[
+\phi(h) = \sigma(h) = \frac{1}{1+e^{-h}}, \quad
+\phi'(h) = \sigma(h)(1-\sigma(h)).
+\]
+
+Gradient backprop:
+
+\[
+\nabla_{\mathbf{h}} L = \delta \odot \sigma(h)(1-\sigma(h)).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Saturates at large \(|h|\), causing vanishing gradients.
+\end{itemize}
+
+\subsubsection{Hyperbolic Tangent (tanh)}\label{hyperbolic-tangent-tanh}
+
+\[
+\phi(h) = \tanh(h), \quad
+\phi'(h) = 1 - \tanh^2(h).
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{h}} L = \delta \odot (1-\tanh^2(h)).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Zero-centered, but still suffers from vanishing gradients at extremes.
+\end{itemize}
+
+\subsubsection{ReLU (Rectified Linear
+Unit)}\label{relu-rectified-linear-unit}
+
+\[
+\phi(h) = \max(0, h), \quad
+\phi'(h) =
+\begin{cases}
+1 & h > 0, \\
+0 & h \leq 0.
+\end{cases}
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{h}} L = \delta \odot \mathbf{1}_{h > 0}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Efficient, avoids vanishing gradient for positive region.
+\item
+  Can cause ``dying ReLU'' if many activations are zero.
+\end{itemize}
+
+\subsubsection{Leaky ReLU}\label{leaky-relu}
+
+\[
+\phi(h) = 
+\begin{cases}
+h & h > 0, \\
+\alpha h & h \leq 0,
+\end{cases}
+\quad
+\phi'(h) =
+\begin{cases}
+1 & h > 0, \\
+\alpha & h \leq 0.
+\end{cases}
+\]
+
+Prevents units from dying by keeping small gradient in negative region.
+
+\subsubsection{Softmax (with
+Cross-Entropy)}\label{softmax-with-cross-entropy}
+
+Already simplified:
+
+\[
+\nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}.
+\]
+
+Here, the derivative of softmax is absorbed neatly by cross-entropy.
+
+\subsubsection{Example in ML}\label{example-in-ml-6}
+
+In a hidden layer:
+
+\[
+h = W x + b, \quad z = \phi(h).
+\]
+
+Backward step:
+
+\[
+\delta_h = \delta_z \odot \phi'(h).
+\]
+
+This rule applies universally, regardless of which activation is chosen.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-31}
+
+\begin{itemize}
+\tightlist
+\item
+  Activation gradients are simple elementwise multiplications.
+\item
+  Sigmoid/tanh saturate → vanishing gradients.
+\item
+  ReLU is efficient but may kill neurons.
+\item
+  Leaky ReLU and variants (ELU, GELU) mitigate gradient issues.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-31}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\phi'(h)\) for sigmoid, tanh, and ReLU.
+\item
+  Show why sigmoid derivative is maximized at \(h=0\).
+\item
+  Implement ReLU backprop step using indicator function.
+\item
+  Compare gradient flow through sigmoid vs ReLU for large \(|h|\).
+\item
+  Explain why softmax + cross-entropy simplifies gradient computation.
+\end{enumerate}
+
+\section{Chapter 10. Advanced Models}\label{chapter-10.-advanced-models}
+
+\subsection{10.1 Gradients in Convolutional
+Layers}\label{gradients-in-convolutional-layers}
+
+Convolutional layers are the backbone of modern deep learning models for
+images, speech, and signals. Their forward and backward passes extend
+the principles of fully connected layers, but with structured weight
+sharing.
+
+\subsubsection{Forward Pass}\label{forward-pass-2}
+
+Given input feature map
+\(X \in \mathbb{R}^{H \times W \times C_{\text{in}}}\) and filters
+\(K \in \mathbb{R}^{k_h \times k_w \times C_{\text{in}} \times C_{\text{out}}}\):
+
+\[
+Y_{i,j,c} = \sum_{u=1}^{k_h} \sum_{v=1}^{k_w} \sum_{d=1}^{C_{\text{in}}} K_{u,v,d,c} \cdot X_{i+u-1, j+v-1, d}.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(Y\): output feature map (\(H' \times W' \times C_{\text{out}}\)).
+\item
+  Convolution = local weighted sum with shared parameters.
+\end{itemize}
+
+\subsubsection{Backward Pass}\label{backward-pass-1}
+
+Suppose \(\delta_Y = \nabla_Y L\) is the gradient of the loss with
+respect to the output feature map.
+
+\paragraph{Gradient w.r.t. Filters}\label{gradient-w.r.t.-filters}
+
+\[
+\nabla_K L = X * \delta_Y,
+\]
+
+where \(*\) denotes correlation between input and output gradients. Each
+filter update is the weighted sum of patches of \(X\) with corresponding
+\(\delta_Y\).
+
+\paragraph{Gradient w.r.t. Input}\label{gradient-w.r.t.-input-1}
+
+\[
+\nabla_X L = \delta_Y * K^\text{rot},
+\]
+
+where \(K^\text{rot}\) is the 180° rotated kernel. This propagates error
+back to the input.
+
+\subsubsection{Intuition}\label{intuition}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradient w.r.t. filters: ``How much did each filter contribute to the
+  output error?''
+\item
+  Gradient w.r.t. input: ``How much should the input pixels adjust to
+  reduce error?''
+\item
+  Weight sharing makes convolutional gradients structured but efficient.
+\end{itemize}
+
+\subsubsection{Example in ML}\label{example-in-ml-7}
+
+For image classification with CNN:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Forward: input image → conv filters → activations → pooling → dense
+  layers → prediction.
+\item
+  Backward: error at output layer flows through dense layers, then
+  through convolutional layers via the formulas above.
+\end{enumerate}
+
+Frameworks like PyTorch and TensorFlow implement these rules using
+optimized GPU kernels.
+
+\subsubsection{Key Takeaways}\label{key-takeaways-32}
+
+\begin{itemize}
+\tightlist
+\item
+  Convolution = structured linear transformation with weight sharing.
+\item
+  Gradients with respect to filters = input convolved with output error.
+\item
+  Gradients with respect to inputs = output error convolved with rotated
+  filters.
+\item
+  These identities power CNN training in practice.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-32}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive the gradient w.r.t. filters for a 1D convolution with stride 1.
+\item
+  Show that gradient w.r.t. input involves flipping the kernel.
+\item
+  For a \(3 \times 3\) kernel on grayscale input, write explicit
+  formulas for filter updates.
+\item
+  Verify convolution gradient formulas using a simple 1D example.
+\item
+  Explain how weight sharing affects gradient computation compared to
+  fully connected layers.
+\end{enumerate}
+
+\subsection{10.2 Matrix Calculus in Recurrent
+Networks}\label{matrix-calculus-in-recurrent-networks}
+
+Recurrent Neural Networks (RNNs) process sequential data by maintaining
+hidden states that evolve over time. Gradients in RNNs are computed
+through backpropagation through time (BPTT), which repeatedly applies
+matrix calculus identities across timesteps.
+
+\subsubsection{Forward Pass}\label{forward-pass-3}
+
+For sequence \((\mathbf{x}_1, \dots, \mathbf{x}_T)\):
+
+\[
+\mathbf{h}_t = \phi(W_h \mathbf{h}_{t-1} + W_x \mathbf{x}_t + \mathbf{b}), \quad t=1,\dots,T,
+\]
+
+\[
+\hat{\mathbf{y}}_t = f(W_y \mathbf{h}_t).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(W_h \in \mathbb{R}^{m \times m}\): recurrent weights,
+\item
+  \(W_x \in \mathbb{R}^{m \times d}\): input-to-hidden weights,
+\item
+  \(W_y \in \mathbb{R}^{p \times m}\): hidden-to-output weights.
+\end{itemize}
+
+\subsubsection{Backward Pass (BPTT)}\label{backward-pass-bptt}
+
+The loss \(L = \sum_{t=1}^T L_t(\hat{\mathbf{y}}_t, \mathbf{y}_t)\). We
+propagate errors backward through time using the chain rule.
+
+\paragraph{Output Layer}\label{output-layer}
+
+\[
+\nabla_{W_y} L = \sum_{t=1}^T \delta_t^{(y)} \mathbf{h}_t^\top,
+\]
+
+\[
+\delta_t^{(h)} = W_y^\top \delta_t^{(y)} + W_h^\top \delta_{t+1}^{(h)} \odot \phi'(\mathbf{z}_t).
+\]
+
+\paragraph{Recurrent Weights}\label{recurrent-weights}
+
+\[
+\nabla_{W_h} L = \sum_{t=1}^T \delta_t^{(h)} \mathbf{h}_{t-1}^\top.
+\]
+
+\paragraph{Input Weights}\label{input-weights}
+
+\[
+\nabla_{W_x} L = \sum_{t=1}^T \delta_t^{(h)} \mathbf{x}_t^\top.
+\]
+
+\paragraph{Bias}\label{bias}
+
+\[
+\nabla_{\mathbf{b}} L = \sum_{t=1}^T \delta_t^{(h)}.
+\]
+
+\subsubsection{Intuition}\label{intuition-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Each timestep contributes gradients for \(W_h, W_x, W_y\).
+\item
+  Error signals accumulate backward across timesteps via recursion.
+\item
+  This leads to the vanishing/exploding gradient problem: products of
+  Jacobians across long sequences shrink or blow up.
+\end{itemize}
+
+\subsubsection{Example: RNN for Sequence
+Classification}\label{example-rnn-for-sequence-classification}
+
+\begin{itemize}
+\tightlist
+\item
+  Forward: process tokens sequentially, final hidden state predicts
+  class.
+\item
+  Backward: errors propagate backward through hidden states,
+  distributing gradient information across the sequence.
+\item
+  Gradient vanishing motivates architectures like LSTMs and GRUs, which
+  add gating mechanisms.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-33}
+
+\begin{itemize}
+\tightlist
+\item
+  RNN gradients involve recursive backpropagation through time.
+\item
+  Gradients for \(W_h\) depend on products of many Jacobians.
+\item
+  Vanishing/exploding gradients limit RNNs on long sequences.
+\item
+  LSTM/GRU mitigate these issues with memory cells and gates.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-33}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\nabla_{W_h} L\) explicitly for a two-timestep RNN.
+\item
+  Show how \(\delta_t^{(h)}\) depends on future timesteps.
+\item
+  Compute \(\nabla_{W_x} L\) for sequence length \(T=3\).
+\item
+  Explain why products of Jacobians cause vanishing gradients.
+\item
+  Compare BPTT with standard backpropagation in feedforward networks.
+\end{enumerate}
+
+\subsection{10.3 Attention Mechanisms and
+Derivatives}\label{attention-mechanisms-and-derivatives}
+
+Attention is a key component of modern deep learning models, especially
+transformers. Its gradients involve structured matrix operations --- dot
+products, softmax, and weighted sums --- all of which can be handled
+with matrix calculus.
+
+\subsubsection{Scaled Dot-Product
+Attention}\label{scaled-dot-product-attention}
+
+Given queries \(Q \in \mathbb{R}^{n \times d_k}\), keys
+\(K \in \mathbb{R}^{m \times d_k}\), and values
+\(V \in \mathbb{R}^{m \times d_v}\):
+
+\[
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(Q\): representations of queries,
+\item
+  \(K\): representations of keys,
+\item
+  \(V\): representations of values.
+\end{itemize}
+
+\subsubsection{Forward Pass Steps}\label{forward-pass-steps}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Score matrix:
+
+  \[
+  S = \frac{QK^\top}{\sqrt{d_k}} \quad (n \times m).
+  \]
+\item
+  Attention weights:
+
+  \[
+  A = \text{softmax}(S) \quad (n \times m).
+  \]
+\item
+  Weighted sum:
+
+  \[
+  O = AV \quad (n \times d_v).
+  \]
+\end{enumerate}
+
+\subsubsection{Backward Pass}\label{backward-pass-2}
+
+Suppose we have \(\nabla_O L\), the gradient of the loss w.r.t. outputs.
+
+\paragraph{Gradient w.r.t. Values}\label{gradient-w.r.t.-values}
+
+\[
+\nabla_V L = A^\top \nabla_O L.
+\]
+
+\paragraph{Gradient w.r.t. Attention
+Weights}\label{gradient-w.r.t.-attention-weights}
+
+\[
+\nabla_A L = \nabla_O L \, V^\top.
+\]
+
+\paragraph{Gradient w.r.t. Scores}\label{gradient-w.r.t.-scores}
+
+Using the Jacobian of softmax:
+
+\[
+\nabla_S L = ( \nabla_A L \odot A ) - A \odot \big((\nabla_A L) \mathbf{1}_m\big),
+\]
+
+which compactly encodes the softmax derivative:
+\(\frac{\partial A_{ij}}{\partial S_{ik}} = A_{ij}(\delta_{jk} - A_{ik})\).
+
+\paragraph{Gradient w.r.t. Queries and
+Keys}\label{gradient-w.r.t.-queries-and-keys}
+
+\[
+\nabla_Q L = \frac{1}{\sqrt{d_k}} \, \nabla_S L \, K,
+\]
+
+\[
+\nabla_K L = \frac{1}{\sqrt{d_k}} \, \nabla_S^\top Q.
+\]
+
+\subsubsection{Intuition}\label{intuition-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradients flow backward from outputs \(O\) through value mixing
+  (\(V\)), then through attention weights (\(A\)), and finally back into
+  queries and keys (\(Q, K\)).
+\item
+  The softmax derivative ensures attention weights remain normalized
+  during learning.
+\end{itemize}
+
+\subsubsection{Example in Transformers}\label{example-in-transformers}
+
+\begin{itemize}
+\tightlist
+\item
+  Forward: compute self-attention with \(Q=K=V=XW\).
+\item
+  Backward: gradients update projection matrices \(W_Q, W_K, W_V\).
+\item
+  Efficient GPU implementations rely on matrix calculus identities for
+  speed.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-34}
+
+\begin{itemize}
+\tightlist
+\item
+  Attention = softmax-normalized dot products followed by weighted sums.
+\item
+  Gradients flow backward through \(V\), \(A\), then into \(Q, K\).
+\item
+  Softmax Jacobian ensures normalization constraints.
+\item
+  Matrix calculus makes these derivatives tractable at scale.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-34}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\nabla_V L = A^\top \nabla_O L\).
+\item
+  Show how the softmax Jacobian leads to the formula for \(\nabla_S L\).
+\item
+  For single-query attention (\(n=1\)), compute gradients explicitly.
+\item
+  Derive \(\nabla_Q L\) and \(\nabla_K L\) step by step.
+\item
+  Explain how these gradients enable end-to-end training of
+  transformers.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Part IV. Beyond the Basics}\label{part-iv.-beyond-the-basics}
+
+\section{Chapter 11. Automatic Differentiation and Matrix
+Calculus}\label{chapter-11.-automatic-differentiation-and-matrix-calculus}
+
+\subsection{11.1 Symbolic vs.~Automatic
+Differentiation}\label{symbolic-vs.-automatic-differentiation}
+
+Differentiation in machine learning can be carried out in different
+ways: symbolic differentiation, numerical differentiation, and automatic
+differentiation (autodiff). Matrix calculus underlies all of them, but
+their practicality differs in large-scale models.
+
+\subsubsection{Symbolic Differentiation}\label{symbolic-differentiation}
+
+\begin{itemize}
+\tightlist
+\item
+  Computes derivatives by algebraic manipulation of expressions.
+\item
+  Example:
+\end{itemize}
+
+\[
+f(x) = x^2 + 3x \quad \Rightarrow \quad f'(x) = 2x + 3.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Tools: computer algebra systems (e.g., Mathematica, SymPy).
+\end{itemize}
+
+Pros: exact, interpretable. Cons: expression swell (formulas grow
+exponentially), impractical for deep networks.
+
+\subsubsection{Numerical
+Differentiation}\label{numerical-differentiation}
+
+\begin{itemize}
+\tightlist
+\item
+  Approximates derivatives using finite differences:
+\end{itemize}
+
+\[
+f'(x) \approx \frac{f(x+h) - f(x)}{h}, \quad h \ll 1.
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Simple to implement but suffers from rounding errors and high
+  computational cost.
+\item
+  Used mainly for debugging (gradient checking).
+\end{itemize}
+
+\subsubsection{Automatic Differentiation
+(Autodiff)}\label{automatic-differentiation-autodiff}
+
+\begin{itemize}
+\item
+  Breaks computations into primitive operations, applies chain rule
+  systematically.
+\item
+  Two modes:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Forward mode: propagates derivatives along with values.
+  \item
+    Reverse mode: propagates derivatives backward (basis of
+    backpropagation).
+  \end{itemize}
+\item
+  Example:
+\end{itemize}
+
+\[
+f(x,y) = x y + \sin(x).
+\]
+
+Autodiff builds a computational graph:
+
+\begin{itemize}
+\tightlist
+\item
+  Forward: compute values.
+\item
+  Backward: apply chain rule in reverse to compute gradients.
+\end{itemize}
+
+\subsubsection{Why Autodiff Matters}\label{why-autodiff-matters}
+
+\begin{itemize}
+\tightlist
+\item
+  Symbolic differentiation is exact but unwieldy.
+\item
+  Numerical differentiation is approximate but slow.
+\item
+  Autodiff combines exactness and efficiency.
+\item
+  Essential for training neural networks with millions of parameters.
+\end{itemize}
+
+\subsubsection{Example in ML Frameworks}\label{example-in-ml-frameworks}
+
+\begin{itemize}
+\tightlist
+\item
+  TensorFlow, PyTorch, and JAX all implement autodiff.
+\item
+  User writes forward code; gradients are obtained automatically via
+  reverse-mode differentiation.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-35}
+
+\begin{itemize}
+\tightlist
+\item
+  Symbolic differentiation = exact but impractical for large systems.
+\item
+  Numerical differentiation = approximate, good for debugging.
+\item
+  Autodiff = efficient, exact (up to floating-point error), and
+  scalable.
+\item
+  Reverse-mode autodiff is equivalent to backpropagation.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-35}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Differentiate \(f(x) = x^3 + \sin(x)\) symbolically.
+\item
+  Approximate \(f'(2)\) numerically with finite differences for
+  \(f(x) = e^x\).
+\item
+  Build a computational graph for \(f(x,y) = x^2 y + \cos(y)\).
+\item
+  Explain why reverse-mode autodiff is efficient when outputs are
+  scalars but inputs are high-dimensional.
+\item
+  Compare symbolic vs.~automatic differentiation for computing gradients
+  in a deep network.
+\end{enumerate}
+
+\subsection{11.2 Reverse-Mode Differentiation
+(Backprop)}\label{reverse-mode-differentiation-backprop}
+
+Reverse-mode differentiation is the workhorse of deep learning. It
+efficiently computes gradients of scalar-valued functions with respect
+to high-dimensional inputs --- exactly the case in training neural
+networks.
+
+\subsubsection{Forward vs.~Reverse Mode}\label{forward-vs.-reverse-mode}
+
+\begin{itemize}
+\item
+  Forward mode: propagates derivatives from inputs to outputs.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Efficient when input dimension \(d\) is small and output dimension
+    \(m\) is large.
+  \end{itemize}
+\item
+  Reverse mode: propagates derivatives from outputs to inputs.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Efficient when \(m=1\) (scalar loss) and \(d\) is large --- the deep
+    learning case.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Computational Graph}\label{computational-graph}
+
+Every computation is broken into primitive operations:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Forward pass: compute all intermediate values.
+\item
+  Backward pass: compute derivatives of loss w.r.t. each intermediate
+  using chain rule in reverse.
+\end{enumerate}
+
+\subsubsection{Example}\label{example-7}
+
+Let
+
+\[
+f(x_1, x_2) = x_1 x_2 + \sin(x_1).
+\]
+
+Forward pass:
+
+\begin{itemize}
+\tightlist
+\item
+  \(z_1 = x_1 x_2\)
+\item
+  \(z_2 = \sin(x_1)\)
+\item
+  \(f = z_1 + z_2\)
+\end{itemize}
+
+Backward pass:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\frac{\partial f}{\partial z_1} = 1\),
+  \(\frac{\partial f}{\partial z_2} = 1\)
+\item
+  \(\frac{\partial f}{\partial x_1} = \frac{\partial f}{\partial z_1}\frac{\partial z_1}{\partial x_1} + \frac{\partial f}{\partial z_2}\frac{\partial z_2}{\partial x_1} = x_2 + \cos(x_1)\)
+\item
+  \(\frac{\partial f}{\partial x_2} = \frac{\partial f}{\partial z_1}\frac{\partial z_1}{\partial x_2} = x_1\)
+\end{itemize}
+
+\subsubsection{Efficiency}\label{efficiency}
+
+\begin{itemize}
+\tightlist
+\item
+  Time complexity: proportional to evaluating the function (up to a
+  constant factor).
+\item
+  Memory requirement: store all intermediate values for backward pass.
+\item
+  This explains why deep learning requires checkpointing and
+  memory-efficient backprop.
+\end{itemize}
+
+\subsubsection{Connection to
+Backpropagation}\label{connection-to-backpropagation}
+
+Reverse-mode autodiff is backpropagation:
+
+\begin{itemize}
+\tightlist
+\item
+  Gradients flow backward from loss to inputs.
+\item
+  Each layer receives a gradient signal from the next layer and
+  multiplies it by its local derivative.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-36}
+
+\begin{itemize}
+\tightlist
+\item
+  Reverse mode is optimal for scalar-output, high-dimensional-input
+  functions.
+\item
+  Computational graph enables systematic application of chain rule.
+\item
+  Backpropagation in neural networks is reverse-mode autodiff.
+\item
+  Tradeoff: efficiency vs.~memory (storing intermediates).
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-36}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute reverse-mode derivatives for \(f(x,y) = e^{xy}\).
+\item
+  Draw computational graph for \(f(x,y,z) = (x+y)z\) and annotate
+  backward gradients.
+\item
+  Compare number of derivative evaluations in forward vs.~reverse mode
+  for \(f:\mathbb{R}^{1000} \to \mathbb{R}\).
+\item
+  Explain why reverse-mode requires storing forward-pass values.
+\item
+  Show explicitly how reverse-mode reduces to backpropagation in a
+  two-layer neural network.
+\end{enumerate}
+
+\subsection{11.3 Computational Graph
+Perspective}\label{computational-graph-perspective-1}
+
+A computational graph is a directed acyclic graph (DAG) that represents
+how a function is computed. Each node is an operation, each edge carries
+values, and gradients are propagated through the graph using the chain
+rule. This perspective unifies forward and backward passes in machine
+learning.
+
+\subsubsection{Structure of a Computational
+Graph}\label{structure-of-a-computational-graph}
+
+\begin{itemize}
+\tightlist
+\item
+  Nodes: operations (e.g., addition, multiplication, matrix multiply,
+  activation).
+\item
+  Edges: tensors flowing between nodes.
+\item
+  Inputs: parameters (\(W, b\)) and data (\(x\)).
+\item
+  Output: scalar loss \(L\).
+\end{itemize}
+
+Example: For \(f(x,y) = (x+y) \cdot \sin(x)\), the graph has nodes for
+addition, sine, and multiplication.
+
+\subsubsection{Forward Pass}\label{forward-pass-4}
+
+\begin{itemize}
+\tightlist
+\item
+  Compute values of nodes from inputs to output.
+\item
+  Each intermediate is cached for reuse in backpropagation.
+\end{itemize}
+
+Example:
+
+\begin{itemize}
+\tightlist
+\item
+  \(z_1 = x + y\)
+\item
+  \(z_2 = \sin(x)\)
+\item
+  \(f = z_1 \cdot z_2\)
+\end{itemize}
+
+\subsubsection{Backward Pass}\label{backward-pass-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Start from \(\nabla_f L = 1\).
+\item
+  Propagate gradients backward using local derivatives.
+\end{itemize}
+
+Example:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\nabla_{z_1} f = z_2\), \(\nabla_{z_2} f = z_1\).
+\item
+  \(\nabla_x f = \nabla_{z_1} f \cdot \frac{\partial z_1}{\partial x} + \nabla_{z_2} f \cdot \frac{\partial z_2}{\partial x} = z_2 \cdot 1 + z_1 \cdot \cos(x)\).
+\item
+  \(\nabla_y f = z_2 \cdot 1\).
+\end{itemize}
+
+\subsubsection{Advantages of Graph
+Representation}\label{advantages-of-graph-representation}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Modularity -- each node defines both forward and backward rules.
+\item
+  Reusability -- same graph works for different inputs.
+\item
+  Efficiency -- reuse cached forward values in backward pass.
+\item
+  Framework Integration -- deep learning libraries (TensorFlow, PyTorch,
+  JAX) use dynamic or static computational graphs to automate
+  differentiation.
+\end{enumerate}
+
+\subsubsection{Graph-Based Optimization}\label{graph-based-optimization}
+
+\begin{itemize}
+\tightlist
+\item
+  Reverse-mode differentiation = backpropagation on the graph.
+\item
+  Memory--computation tradeoff: storing all intermediates
+  vs.~recomputing (checkpointing).
+\item
+  Graph analysis enables parallelism (e.g., across GPUs or TPUs).
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-37}
+
+\begin{itemize}
+\tightlist
+\item
+  Computational graphs represent functions as DAGs of operations.
+\item
+  Forward = compute values; backward = propagate gradients.
+\item
+  Backprop is just reverse-mode differentiation on this graph.
+\item
+  Graph perspective explains efficiency of modern autodiff frameworks.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-37}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Draw the computational graph for \(f(x,y) = (x+y)\sin(x)\).
+\item
+  Perform forward and backward passes step by step for this graph.
+\item
+  Explain why caching forward values reduces computation in backprop.
+\item
+  Compare dynamic vs.~static computational graphs (e.g., PyTorch
+  vs.~TensorFlow).
+\item
+  Discuss how computational graphs enable distributed training.
+\end{enumerate}
+
+\section{Chapter 12. Matrix Calculus in Probabilistic
+Models}\label{chapter-12.-matrix-calculus-in-probabilistic-models}
+
+\subsection{12.1 Log-Likelihood and
+Gradients}\label{log-likelihood-and-gradients}
+
+Log-likelihood functions are central to probabilistic modeling. They
+measure how well parameters explain observed data, and their gradients
+--- often called score functions --- provide the basis for maximum
+likelihood estimation (MLE) and many machine learning algorithms.
+
+\subsubsection{General Definition}\label{general-definition}
+
+For dataset \(\{x_i\}_{i=1}^n\) and parameter vector \(\theta\):
+
+\[
+\ell(\theta) = \sum_{i=1}^n \log p(x_i \mid \theta).
+\]
+
+Gradient (score function):
+
+\[
+\nabla_\theta \ell(\theta) = \sum_{i=1}^n \nabla_\theta \log p(x_i \mid \theta).
+\]
+
+MLE is obtained by solving \(\nabla_\theta \ell(\theta) = 0\).
+
+\subsubsection{Example: Gaussian
+Distribution}\label{example-gaussian-distribution}
+
+For \(x \sim \mathcal{N}(\mu, \sigma^2)\):
+
+\[
+\ell(\mu, \sigma) = -\tfrac{n}{2}\log(2\pi\sigma^2) - \tfrac{1}{2\sigma^2}\sum_{i=1}^n (x_i - \mu)^2.
+\]
+
+Gradients:
+
+\[
+\nabla_\mu \ell = \frac{1}{\sigma^2} \sum_{i=1}^n (x_i - \mu),
+\]
+
+\[
+\nabla_\sigma \ell = -\frac{n}{\sigma} + \frac{1}{\sigma^3}\sum_{i=1}^n (x_i - \mu)^2.
+\]
+
+\subsubsection{Logistic Regression}\label{logistic-regression}
+
+For binary classification,
+
+\[
+p(y=1 \mid \mathbf{x}, \mathbf{w}) = \sigma(\mathbf{w}^\top \mathbf{x}).
+\]
+
+Log-likelihood:
+
+\[
+\ell(\mathbf{w}) = \sum_{i=1}^n \left[y_i \log \sigma(\mathbf{w}^\top \mathbf{x}_i) + (1-y_i)\log(1-\sigma(\mathbf{w}^\top \mathbf{x}_i))\right].
+\]
+
+Gradient:
+
+\[
+\nabla_{\mathbf{w}} \ell = \sum_{i=1}^n (y_i - \hat{y}_i)\mathbf{x}_i,
+\]
+
+where \(\hat{y}_i = \sigma(\mathbf{w}^\top \mathbf{x}_i)\).
+
+\subsubsection{Softmax Regression}\label{softmax-regression}
+
+For multi-class classification:
+
+\[
+\ell(W) = \sum_{i=1}^n \sum_{k=1}^K y_{ik} \log \hat{y}_{ik}, \quad 
+\hat{\mathbf{y}}_i = \text{softmax}(W\mathbf{x}_i).
+\]
+
+Gradient:
+
+\[
+\nabla_W \ell = \sum_{i=1}^n (\mathbf{y}_i - \hat{\mathbf{y}}_i)\mathbf{x}_i^\top.
+\]
+
+\subsubsection{Why Log-Likelihood?}\label{why-log-likelihood}
+
+\begin{itemize}
+\tightlist
+\item
+  Turns products into sums, avoiding underflow.
+\item
+  Gradients are simple, elegant (often prediction -- label form).
+\item
+  Forms the foundation of cross-entropy loss.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-38}
+
+\begin{itemize}
+\tightlist
+\item
+  Log-likelihood = sum of log probabilities.
+\item
+  Gradients = score functions.
+\item
+  Logistic and softmax regression are direct applications.
+\item
+  Maximizing log-likelihood is equivalent to minimizing cross-entropy.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-38}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\nabla_\mu \ell\) and \(\nabla_\sigma \ell\) for the Gaussian
+  likelihood.
+\item
+  Compute the log-likelihood and gradient for a Bernoulli model.
+\item
+  Show how logistic regression gradient reduces to
+  \(\sum (y_i - \hat{y}_i)x_i\).
+\item
+  Derive the gradient for softmax regression step by step.
+\item
+  Explain why log-likelihood gradients are stable compared to direct
+  probability gradients.
+\end{enumerate}
+
+\subsection{12.2 Variational Inference
+Gradients}\label{variational-inference-gradients}
+
+Variational inference (VI) approximates complex probability
+distributions by optimizing a simpler family of distributions. Gradients
+of the evidence lower bound (ELBO) guide this optimization. Matrix
+calculus is essential for deriving and implementing these gradients.
+
+\subsubsection{Evidence Lower Bound
+(ELBO)}\label{evidence-lower-bound-elbo}
+
+For observed data \(x\), latent variables \(z\), model
+\(p_\theta(x,z)\), and variational distribution \(q_\phi(z)\):
+
+\[
+\mathcal{L}(\theta, \phi) 
+= \mathbb{E}_{q_\phi(z)} \left[ \log p_\theta(x,z) - \log q_\phi(z) \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Maximizing ELBO ≈ minimizing KL divergence between \(q_\phi(z)\) and
+  the true posterior \(p_\theta(z \mid x)\).
+\item
+  Gradients w.r.t. \(\theta, \phi\) are required for optimization.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{Gradient w.r.t. Model Parameters
+\(\theta\)}{Gradient w.r.t. Model Parameters \textbackslash theta}}\label{gradient-w.r.t.-model-parameters-theta}
+
+\[
+\nabla_\theta \mathcal{L} 
+= \mathbb{E}_{q_\phi(z)} \left[ \nabla_\theta \log p_\theta(x,z) \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Similar to MLE gradients, but expectation under \(q_\phi(z)\).
+\item
+  Can be estimated with Monte Carlo samples from \(q_\phi\).
+\end{itemize}
+
+\subsubsection{\texorpdfstring{Gradient w.r.t. Variational Parameters
+\(\phi\)}{Gradient w.r.t. Variational Parameters \textbackslash phi}}\label{gradient-w.r.t.-variational-parameters-phi}
+
+Two approaches are common:
+
+\paragraph{1. Score Function Estimator
+(REINFORCE)}\label{score-function-estimator-reinforce}
+
+\[
+\nabla_\phi \mathcal{L} 
+= \mathbb{E}_{q_\phi(z)} \left[ \big(\log p_\theta(x,z) - \log q_\phi(z)\big) \nabla_\phi \log q_\phi(z) \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Unbiased but high variance.
+\item
+  Variance reduction techniques (baselines, control variates) are used.
+\end{itemize}
+
+\paragraph{2. Reparameterization Trick}\label{reparameterization-trick}
+
+Express latent variable as:
+
+\[
+z = g_\phi(\epsilon), \quad \epsilon \sim p(\epsilon).
+\]
+
+Then:
+
+\[
+\nabla_\phi \mathcal{L} 
+= \mathbb{E}_{p(\epsilon)} \left[ \nabla_\phi \big(\log p_\theta(x, g_\phi(\epsilon)) - \log q_\phi(g_\phi(\epsilon))\big) \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Lower variance.
+\item
+  Basis of variational autoencoders (VAEs).
+\end{itemize}
+
+\subsubsection{Example: Gaussian Variational
+Distribution}\label{example-gaussian-variational-distribution}
+
+Suppose \(q_\phi(z) = \mathcal{N}(z; \mu_\phi, \sigma_\phi^2)\). Using
+reparameterization:
+
+\[
+z = \mu_\phi + \sigma_\phi \epsilon, \quad \epsilon \sim \mathcal{N}(0,1).
+\]
+
+Then gradients:
+
+\[
+\nabla_{\mu_\phi} \mathcal{L} = \mathbb{E}_\epsilon [\nabla_z f(z)], \quad 
+\nabla_{\sigma_\phi} \mathcal{L} = \mathbb{E}_\epsilon [\epsilon \nabla_z f(z)],
+\]
+
+where \(f(z) = \log p_\theta(x,z) - \log q_\phi(z)\).
+
+\subsubsection{Intuition}\label{intuition-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Score function: move probability mass where ELBO increases.
+\item
+  Reparameterization: push gradients through deterministic
+  transformation.
+\item
+  Reparameterization is preferred in deep learning due to efficiency.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-39}
+
+\begin{itemize}
+\tightlist
+\item
+  ELBO gradients enable variational inference optimization.
+\item
+  \(\theta\): standard likelihood gradients under variational
+  distribution.
+\item
+  \(\phi\): use score function or reparameterization trick.
+\item
+  Reparameterization trick is the foundation of VAEs.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-39}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive \(\nabla_\theta \mathcal{L}\) from the ELBO definition.
+\item
+  Show how the score function estimator arises from moving the gradient
+  inside the expectation.
+\item
+  Implement reparameterization for a Gaussian variational family.
+\item
+  Compare variance of score function vs.~reparameterization estimators.
+\item
+  Explain why the reparameterization trick requires differentiable
+  transformations.
+\end{enumerate}
+
+\subsection{12.3 KL Divergence
+Derivatives}\label{kl-divergence-derivatives}
+
+The Kullback--Leibler (KL) divergence measures how one probability
+distribution differs from another. In variational inference and many ML
+models, its gradients provide the optimization signal for aligning
+approximations with true distributions.
+
+\subsubsection{Definition}\label{definition-7}
+
+For distributions \(q(z)\) and \(p(z)\):
+
+\[
+D_{\text{KL}}(q \parallel p) = \mathbb{E}_{q(z)} \left[ \log \frac{q(z)}{p(z)} \right].
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  Always nonnegative.
+\item
+  Zero iff \(q = p\).
+\item
+  Asymmetric:
+  \(D_{\text{KL}}(q \parallel p) \neq D_{\text{KL}}(p \parallel q)\).
+\end{itemize}
+
+\subsubsection{\texorpdfstring{Gradient w.r.t. Parameters of
+\(q\)}{Gradient w.r.t. Parameters of q}}\label{gradient-w.r.t.-parameters-of-q}
+
+Suppose \(q = q_\phi(z)\) depends on parameters \(\phi\). Then:
+
+\[
+\nabla_\phi D_{\text{KL}}(q_\phi \parallel p) 
+= \nabla_\phi \mathbb{E}_{q_\phi(z)} \left[\log q_\phi(z) - \log p(z)\right].
+\]
+
+Two main estimators:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Score Function Estimator
+\end{enumerate}
+
+\[
+\nabla_\phi D_{\text{KL}} = \mathbb{E}_{q_\phi(z)} \left[(1 + \log q_\phi(z) - \log p(z)) \, \nabla_\phi \log q_\phi(z)\right].
+\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Reparameterization Trick
+\end{enumerate}
+
+If \(z = g_\phi(\epsilon)\):
+
+\[
+\nabla_\phi D_{\text{KL}} = \mathbb{E}_{p(\epsilon)} \left[ \nabla_\phi \big(\log q_\phi(g_\phi(\epsilon)) - \log p(g_\phi(\epsilon))\big) \right].
+\]
+
+\subsubsection{Special Case: Gaussian
+KL}\label{special-case-gaussian-kl}
+
+For \(q = \mathcal{N}(\mu_q, \sigma_q^2)\),
+\(p = \mathcal{N}(\mu_p, \sigma_p^2)\):
+
+\[
+D_{\text{KL}}(q \parallel p) = 
+\log \frac{\sigma_p}{\sigma_q} 
++ \frac{\sigma_q^2 + (\mu_q - \mu_p)^2}{2\sigma_p^2} - \frac{1}{2}.
+\]
+
+Gradients:
+
+\[
+\nabla_{\mu_q} D_{\text{KL}} = \frac{\mu_q - \mu_p}{\sigma_p^2},
+\]
+
+\[
+\nabla_{\sigma_q} D_{\text{KL}} = \frac{\sigma_q}{\sigma_p^2} - \frac{1}{\sigma_q}.
+\]
+
+These closed forms are heavily used in VAEs.
+
+\subsubsection{Example in Variational Autoencoders
+(VAE)}\label{example-in-variational-autoencoders-vae}
+
+The ELBO includes a KL divergence term:
+
+\[
+\mathcal{L}(\theta, \phi) 
+= \mathbb{E}_{q_\phi(z)}[\log p_\theta(x \mid z)] - D_{\text{KL}}(q_\phi(z) \parallel p(z)).
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  KL term pushes \(q_\phi(z)\) toward the prior \(p(z)\).
+\item
+  Gradients ensure latent codes are structured and regularized.
+\end{itemize}
+
+\subsubsection{Key Takeaways}\label{key-takeaways-40}
+
+\begin{itemize}
+\tightlist
+\item
+  KL divergence gradients align approximate distributions with priors.
+\item
+  Score function and reparameterization are two gradient estimators.
+\item
+  Closed forms (Gaussian--Gaussian) are common in practice.
+\item
+  KL derivatives are essential in variational inference and VAEs.
+\end{itemize}
+
+\subsubsection{Exercises}\label{exercises-40}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Derive gradients of \(D_{\text{KL}}(q \parallel p)\) for Gaussian
+  \(q, p\).
+\item
+  Show how reparameterization simplifies KL gradient estimation.
+\item
+  Compute KL divergence between two Bernoulli distributions and its
+  gradient.
+\item
+  Explain why KL divergence is asymmetric and how that affects
+  optimization.
+\item
+  In VAEs, interpret the role of KL gradients in shaping latent space.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Appendices}\label{appendices}
+
+\section{Appendix A. Common Derivative Identities Cheat
+Sheet}\label{appendix-a.-common-derivative-identities-cheat-sheet}
+
+This appendix summarizes the most frequently used matrix calculus
+identities in machine learning. They serve as a quick reference during
+derivations.
+
+\subsection{Vector Derivatives}\label{vector-derivatives}
+
+\begin{itemize}
+\item
+  Linear form:
+
+  \[
+  \nabla_{\mathbf{x}} (\mathbf{a}^\top \mathbf{x}) = \mathbf{a}.
+  \]
+\item
+  Quadratic form:
+
+  \[
+  \nabla_{\mathbf{x}} (\mathbf{x}^\top A \mathbf{x}) = (A + A^\top)\mathbf{x}.
+  \]
+\item
+  Norms:
+
+  \[
+  \nabla_{\mathbf{x}} \|\mathbf{x}\|_2^2 = 2\mathbf{x}, 
+  \quad 
+  \nabla_{\mathbf{x}} \|\mathbf{x}\|_2 = \frac{\mathbf{x}}{\|\mathbf{x}\|_2}.
+  \]
+\end{itemize}
+
+\subsection{Matrix Derivatives}\label{matrix-derivatives}
+
+\begin{itemize}
+\item
+  Linear trace:
+
+  \[
+  \nabla_X \, \mathrm{tr}(AX) = A^\top.
+  \]
+\item
+  Quadratic trace:
+
+  \[
+  \nabla_X \, \mathrm{tr}(X^\top AX) = (A + A^\top)X.
+  \]
+\item
+  Frobenius norm:
+
+  \[
+  \nabla_X \|X\|_F^2 = 2X.
+  \]
+\end{itemize}
+
+\subsection{Determinant and Log-Det}\label{determinant-and-log-det}
+
+\begin{itemize}
+\item
+  Determinant:
+
+  \[
+  \nabla_A \det(A) = \det(A) (A^{-1})^\top.
+  \]
+\item
+  Log-determinant:
+
+  \[
+  \nabla_A \log \det(A) = (A^{-1})^\top.
+  \]
+\end{itemize}
+
+\subsection{Softmax and Cross-Entropy}\label{softmax-and-cross-entropy}
+
+\begin{itemize}
+\item
+  Softmax Jacobian:
+
+  \[
+  \frac{\partial \hat{y}_i}{\partial z_k} = \hat{y}_i (\delta_{ik} - \hat{y}_k).
+  \]
+\item
+  Cross-entropy with softmax:
+
+  \[
+  \nabla_{\mathbf{z}} L = \hat{\mathbf{y}} - \mathbf{y}.
+  \]
+\end{itemize}
+
+\subsection{Backpropagation
+Identities}\label{backpropagation-identities}
+
+\begin{itemize}
+\item
+  Linear layer:
+
+  \[
+  \nabla_W L = \delta \mathbf{x}^\top, \quad 
+  \nabla_{\mathbf{b}} L = \delta, \quad
+  \nabla_{\mathbf{x}} L = W^\top \delta.
+  \]
+\item
+  Activation (elementwise):
+
+  \[
+  \nabla_{\mathbf{h}} L = \delta \odot \phi'(\mathbf{h}).
+  \]
+\end{itemize}
+
+\section{Appendix B. Notation
+Reference}\label{appendix-b.-notation-reference}
+
+This appendix provides a compact reference for the notation used
+throughout the book. It distinguishes between scalars, vectors,
+matrices, and higher-order tensors, and clarifies common symbols.
+
+\subsection{Scalars}\label{scalars-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Lowercase letters: \(a, b, c, \alpha, \beta, \theta\).
+\item
+  Represent single numerical values.
+\item
+  Example: learning rate \(\eta \in \mathbb{R}\).
+\end{itemize}
+
+\subsection{Vectors}\label{vectors-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Bold lowercase letters: \(\mathbf{x}, \mathbf{y}, \mathbf{w}\).
+\item
+  Column vectors in \(\mathbb{R}^d\).
+\item
+  Transpose: \(\mathbf{x}^\top\) is a row vector.
+\item
+  Example: feature vector \(\mathbf{x} \in \mathbb{R}^d\).
+\end{itemize}
+
+\subsection{Matrices}\label{matrices-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Bold uppercase letters: \(A, B, X, W\).
+\item
+  Shape indicated when needed: \(A \in \mathbb{R}^{m \times n}\).
+\item
+  Identity matrix: \(I\).
+\item
+  Trace: \(\mathrm{tr}(A) = \sum_i A_{ii}\).
+\item
+  Determinant: \(\det(A)\).
+\end{itemize}
+
+\subsection{Tensors}\label{tensors-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Calligraphic or bold script: \(\mathcal{T}, \mathcal{X}\).
+\item
+  Higher-order generalizations of matrices.
+\item
+  Example: convolution kernels
+  \(\mathcal{K} \in \mathbb{R}^{k_h \times k_w \times C_\text{in} \times C_\text{out}}\).
+\end{itemize}
+
+\subsection{Functions and Operators}\label{functions-and-operators}
+
+\begin{itemize}
+\tightlist
+\item
+  Gradient: \(\nabla_x f\) = vector of partial derivatives w.r.t. \(x\).
+\item
+  Jacobian: \(J_{ij} = \tfrac{\partial f_i}{\partial x_j}\).
+\item
+  Hessian: \(H_{ij} = \tfrac{\partial^2 f}{\partial x_i \partial x_j}\).
+\item
+  Frobenius norm: \(\|X\|_F^2 = \mathrm{tr}(X^\top X)\).
+\item
+  Kronecker product: \(A \otimes B\).
+\end{itemize}
+
+\subsection{Probability Notation}\label{probability-notation}
+
+\begin{itemize}
+\tightlist
+\item
+  Random variables: capital letters, \(X, Y, Z\).
+\item
+  Observed values: lowercase, \(x, y, z\).
+\item
+  Distribution: \(X \sim p(x)\).
+\item
+  Expectation: \(\mathbb{E}_{p(x)}[f(x)]\).
+\item
+  KL divergence: \(D_{\text{KL}}(q \parallel p)\).
+\end{itemize}
+
+\subsection{Machine Learning
+Conventions}\label{machine-learning-conventions}
+
+\begin{itemize}
+\tightlist
+\item
+  Inputs: \(\mathbf{x}\).
+\item
+  Parameters: \(\mathbf{w}, \theta\).
+\item
+  Predictions: \(\hat{y}, \hat{\mathbf{y}}\).
+\item
+  Loss: \(L(\theta)\).
+\item
+  Layers: indexed as \(W^{(l)}, \mathbf{h}^{(l)}\).
+\end{itemize}
+
+
+
+
+\end{document}
